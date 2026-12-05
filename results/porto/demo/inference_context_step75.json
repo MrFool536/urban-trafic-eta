@@ -1,0 +1,14 @@
+{
+  "generated_at_utc": "2026-12-04T13:26:40.366276+00:00",
+  "trip_index": 0,
+  "trip_id": "1399776768620000453",
+  "valid_sequence_points": 13,
+  "single_trip_eta_seconds": 426.89994249679705,
+  "zero_padded_same_valid_length_eta_seconds": 427.08953633950256,
+  "archived_batch_eta_seconds": 427.0891280817013,
+  "single_minus_archived_seconds": -0.1891855849042372,
+  "padded_minus_archived_seconds": 0.00040825780126851896,
+  "scope": "One-trip diagnostic only; no model or evaluation changes. Padding changes convolution context before sequence packing.",
+  "archive_source": "results\\porto\\final_test\\with_ablations\\test_predictions.csv",
+  "pre_departure_accuracy_verified": false
+}

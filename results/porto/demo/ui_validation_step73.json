@@ -1,0 +1,46 @@
+{
+  "generated_at_utc": "2026-12-04T05:57:02.637476+00:00",
+  "status": "pass",
+  "streamlit_server_health": "ok",
+  "planned_metrics": {
+    "ETA DeepTTE": "14 phút 43 giây",
+    "Thời gian OSRM tham khảo": "5 phút 26 giây",
+    "Chiều dài tuyến": "3.54 km"
+  },
+  "historical_metrics": {
+    "ETA DeepTTE": "7 phút 07 giây",
+    "Thời gian thực tế": "7 phút 00 giây",
+    "Sai số tuyệt đối": "0 phút 07 giây"
+  },
+  "historical_trip_index": 0,
+  "historical_trip_id": "1399776768620000453",
+  "mode_results_persist": true,
+  "no_repeat_api_calls_on_mode_switch": true,
+  "map_and_feature_table_rendered_in_both_modes": true,
+  "api_calls": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8000/api/v1/geocode"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8000/api/v1/geocode"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8000/api/v1/eta/planned"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8000/api/v1/historical/info"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8000/api/v1/eta/historical"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8000/health"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "mode": "offline_historical_route",
+  "test_trip_index": 0,
+  "uses_original_gps": false,
+  "uses_osrm_map_matching": false,
+  "metrics": {
+    "ETA dự đoán": "7 phút 07 giây",
+    "Thực tế": "7 phút 00 giây",
+    "Sai số tuyệt đối": "0 phút 07 giây"
+  },
+  "map_rendered": true
+}

@@ -1,0 +1,173 @@
+{
+  "resampling": {
+    "original_geometry_points": 215,
+    "demo_points": 19,
+    "train_reference_points": 19,
+    "compatible_point_count": true,
+    "max_position_difference_m": 0.06769890624242735,
+    "max_sequence_difference_km": 0.00010196119546890259,
+    "geometry_distance_km": 3.5422597445737347,
+    "osrm_distance_km": 3.5458000000000003
+  },
+  "speed": {
+    "deeptte_seconds": 882.8091975748426,
+    "osrm_seconds": 326.0,
+    "deeptte_speed_kmh": 14.444950410005609,
+    "osrm_speed_kmh": 39.156073619631904,
+    "train_speed_p05": 11.44292941770567,
+    "train_speed_p50": 23.60565838929626,
+    "train_speed_p95": 52.83410965409493,
+    "status": "WITHIN_P05_P95"
+  },
+  "length": {
+    "planned": 19,
+    "train_p01": 5.0,
+    "train_p50": 21.0,
+    "train_p99": 110.0
+  },
+  "tabular": [
+    {
+      "feature": "pickup_hour_utc",
+      "planned": 15.0,
+      "recomputed": 15,
+      "difference": 0.0,
+      "train_p01": 0.0,
+      "train_p50": 12.0,
+      "train_p99": 23.0,
+      "status": "CALENDAR"
+    },
+    {
+      "feature": "pickup_weekday_utc",
+      "planned": 3.0,
+      "recomputed": 3,
+      "difference": 0.0,
+      "train_p01": 0.0,
+      "train_p50": 3.0,
+      "train_p99": 6.0,
+      "status": "CALENDAR"
+    },
+    {
+      "feature": "pickup_month_utc",
+      "planned": 12.0,
+      "recomputed": 12,
+      "difference": 0.0,
+      "train_p01": 1.0,
+      "train_p50": 8.0,
+      "train_p99": 12.0,
+      "status": "CALENDAR"
+    },
+    {
+      "feature": "is_weekend_utc",
+      "planned": 0.0,
+      "recomputed": 0,
+      "difference": 0.0,
+      "train_p01": 0.0,
+      "train_p50": 0.0,
+      "train_p99": 1.0,
+      "status": "CALENDAR"
+    },
+    {
+      "feature": "pickup_longitude",
+      "planned": -8.610882,
+      "recomputed": -8.610882,
+      "difference": 0.0,
+      "train_p01": -8.68225509,
+      "train_p50": -8.613252,
+      "train_p99": -8.569592909999999,
+      "status": "WITHIN_P05_P95"
+    },
+    {
+      "feature": "pickup_latitude",
+      "planned": 41.14551,
+      "recomputed": 41.14551,
+      "difference": 0.0,
+      "train_p01": 41.14038591,
+      "train_p50": 41.154723,
+      "train_p99": 41.18593518,
+      "status": "WITHIN_P05_P95"
+    },
+    {
+      "feature": "dropoff_longitude",
+      "planned": -8.630477,
+      "recomputed": -8.630477,
+      "difference": 0.0,
+      "train_p01": -8.692281,
+      "train_p50": -8.613945,
+      "train_p99": -8.535941730000001,
+      "status": "WITHIN_P05_P95"
+    },
+    {
+      "feature": "dropoff_latitude",
+      "planned": 41.158781,
+      "recomputed": 41.158781,
+      "difference": 0.0,
+      "train_p01": 41.10982182,
+      "train_p50": 41.157936,
+      "train_p99": 41.237712,
+      "status": "WITHIN_P05_P95"
+    },
+    {
+      "feature": "straight_line_km",
+      "planned": 2.206627462734586,
+      "recomputed": 2.206627462734586,
+      "difference": 0.0,
+      "train_p01": 0.09384509596500329,
+      "train_p50": 2.5524162293844714,
+      "train_p99": 11.926400247022814,
+      "status": "WITHIN_P05_P95"
+    },
+    {
+      "feature": "route_distance_km",
+      "planned": 3.5422597445737347,
+      "recomputed": 3.5422597445737347,
+      "difference": 0.0,
+      "train_p01": 0.6963771994898399,
+      "train_p50": 3.924152766096954,
+      "train_p99": 21.86150761960666,
+      "status": "WITHIN_P05_P95"
+    }
+  ],
+  "sequence": [
+    {
+      "feature": "x_km",
+      "planned_min": -1.705140233039856,
+      "planned_median": -1.227310299873352,
+      "planned_max": 0.12626735866069794,
+      "train_p01": -6.712719831466675,
+      "train_p50": 0.0,
+      "train_p99": 7.612672672271718,
+      "outside_train_p01_p99_percent": 0.0
+    },
+    {
+      "feature": "y_km",
+      "planned_min": 0.0,
+      "planned_median": 0.38063690066337585,
+      "planned_max": 1.5251872539520264,
+      "train_p01": -6.773842830657959,
+      "train_p50": 0.24337337911128998,
+      "train_p99": 9.825384140014648,
+      "outside_train_p01_p99_percent": 0.0
+    },
+    {
+      "feature": "dx_km",
+      "planned_min": -0.19974958896636963,
+      "planned_median": -0.049236275255680084,
+      "planned_max": 0.12626735866069794,
+      "train_p01": -0.19958807528018951,
+      "train_p50": 0.0,
+      "train_p99": 0.1995522379875183,
+      "outside_train_p01_p99_percent": 5.263157894736842
+    },
+    {
+      "feature": "dy_km",
+      "planned_min": -0.06238905340433121,
+      "planned_median": 0.09490581601858139,
+      "planned_max": 0.1959381103515625,
+      "train_p01": -0.19836975634098053,
+      "train_p50": 0.021119633689522743,
+      "train_p99": 0.19870147109031677,
+      "outside_train_p01_p99_percent": 0.0
+    }
+  ],
+  "warnings": []
+}

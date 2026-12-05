@@ -1,0 +1,22 @@
+{
+  "total_processed_trips": 1539087,
+  "total_processed_segments": 42014506,
+  "fast_trip_count": 137,
+  "fast_segment_count": 173,
+  "fast_trip_percentage": 0.008901,
+  "fast_trips_by_split": {
+    "train": 106,
+    "val": 21,
+    "test": 10
+  },
+  "processed_max_speed_bands_kmh": {
+    "180_to_200": 136,
+    "200_to_250": 1
+  },
+  "raw_matched_trips": 137,
+  "raw_unmatched_trips": 0,
+  "raw_max_speed_over_180_trips": 0,
+  "processed_over_180_raw_at_most_180_trips": 137,
+  "raw_duration_mismatch_trips": 0,
+  "max_processed_speed_kmh": 200.15114521080184
+}

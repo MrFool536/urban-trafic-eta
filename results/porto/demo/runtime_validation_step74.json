@@ -1,0 +1,181 @@
+{
+  "generated_at_utc": "2026-12-04T06:11:36.117778+00:00",
+  "step": "7.4",
+  "checks": [
+    {
+      "name": "unmanaged_default_port_conflict_preserves_running_apps",
+      "status": "pass",
+      "details": {
+        "exit_code": 1,
+        "message": "Lỗi: Port 127.0.0.1:8000 đang được dùng bởi tiến trình chưa được runner xác nhận. Runner không dừng hoặc nhận quản lý tiến trình này; chọn port khác hoặc tự dừng server đó."
+      }
+    },
+    {
+      "name": "custom_pair_start_and_status_from_other_directory",
+      "status": "pass",
+      "details": {
+        "stdout": "API: SẴN SÀNG; runner quản lý; http://127.0.0.1:8010/health\n  PID đã xác nhận: 3592, 23248\nUI: SẴN SÀNG; runner quản lý; http://127.0.0.1:8510/_stcore/health\n  PID đã xác nhận: 24740, 21832\nLog và bản ghi: D:\\261\\ĐATN\\urban-traffic-eta\\results\\porto\\demo\\runtime",
+        "tracked_pids": {
+          "api": [
+            3592,
+            23248
+          ],
+          "ui": [
+            24740,
+            21832
+          ]
+        }
+      }
+    },
+    {
+      "name": "repeated_start_reuses_existing_pair",
+      "status": "pass",
+      "details": {
+        "result": "already_running",
+        "pids_unchanged": true
+      }
+    },
+    {
+      "name": "configured_frontend_calls_custom_api",
+      "status": "pass",
+      "details": {
+        "api_port": 8010,
+        "ui_port": 8510,
+        "historical_metrics": {
+          "ETA DeepTTE": "7 phút 07 giây",
+          "Thời gian thực tế": "7 phút 00 giây",
+          "Sai số tuyệt đối": "0 phút 07 giây"
+        },
+        "map_rendered": true,
+        "frontend_health": "ok"
+      }
+    },
+    {
+      "name": "stop_removes_custom_pair_and_preserves_default_apps",
+      "status": "pass",
+      "details": {
+        "stdout": "Đã dừng các tiến trình do runner quản lý.\nLog và bản ghi: D:\\261\\ĐATN\\urban-traffic-eta\\results\\porto\\demo\\runtime",
+        "custom_ports_closed": [
+          8010,
+          8510
+        ],
+        "default_apps_preserved": true,
+        "repeated_stop_exit_code": 0
+      }
+    },
+    {
+      "name": "default_pair_migrated_to_managed_start",
+      "status": "pass",
+      "details": {
+        "previous_step73_pids_stopped": [
+          5684,
+          13228,
+          23872,
+          7816
+        ],
+        "stdout": "Đã khởi động demo.\nGiao diện: http://127.0.0.1:8502\nSwagger UI: http://127.0.0.1:8000/docs\nAPI: SẴN SÀNG; runner quản lý; http://127.0.0.1:8000/health\n  PID đã xác nhận: 2280, 5616\nUI: SẴN SÀNG; runner quản lý; http://127.0.0.1:8502/_stcore/health\n  PID đã xác nhận: 13848, 16528\nLog và bản ghi: D:\\261\\ĐATN\\urban-traffic-eta\\results\\porto\\demo\\runtime",
+        "managed_pids": {
+          "api": [
+            2280,
+            5616
+          ],
+          "ui": [
+            13848,
+            16528
+          ]
+        }
+      }
+    },
+    {
+      "name": "managed_default_pair_ready_and_historical_inference",
+      "status": "pass",
+      "details": {
+        "services": {
+          "api": {
+            "ready": true,
+            "url": "http://127.0.0.1:8000/health",
+            "reason": "sẵn sàng",
+            "owned": true,
+            "states": [
+              "owned",
+              "owned"
+            ],
+            "pids": [
+              2280,
+              5616
+            ]
+          },
+          "ui": {
+            "ready": true,
+            "url": "http://127.0.0.1:8502/_stcore/health",
+            "reason": "sẵn sàng",
+            "owned": true,
+            "states": [
+              "owned",
+              "owned"
+            ],
+            "pids": [
+              13848,
+              16528
+            ]
+          }
+        },
+        "historical_eta_seconds": 426.9,
+        "historical_actual_seconds": 420.0,
+        "both_prediction_endpoints_present": true
+      }
+    },
+    {
+      "name": "legacy_demo_and_test_artifacts_unchanged",
+      "status": "pass",
+      "details": {
+        "test_files_checked": 6,
+        "legacy_app_sha256": "5a682c29453d549a4615d19058576488148108ef73dcd85162e9d01bb60c153f"
+      }
+    }
+  ],
+  "previous_default_processes": {
+    "5684": {
+      "create_time": 1796363765.9706657,
+      "cwd": "D:\\261\\ĐATN\\urban-traffic-eta",
+      "cmdline": [
+        "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "uvicorn",
+        "src.api.main:app",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000"
+      ]
+    },
+    "23872": {
+      "create_time": 1796363765.9969456,
+      "cwd": "D:\\261\\ĐATN\\urban-traffic-eta",
+      "cmdline": [
+        "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "streamlit",
+        "run",
+        "src\\demo\\app_api.py",
+        "--server.address",
+        "127.0.0.1",
+        "--server.port",
+        "8502",
+        "--server.headless",
+        "true",
+        "--browser.gatherUsageStats",
+        "false"
+      ]
+    }
+  },
+  "environment_report": "results/porto/demo/environment_step74.json",
+  "tests_report": "results/porto/demo/tests_validation_step74.json",
+  "requirements_resolution": "pip install --dry-run --no-index: all requirements already satisfied in existing .venv; no fresh environment install performed",
+  "completed_at_utc": "2026-12-04T06:19:15.623367+00:00",
+  "status": "pass"
+}

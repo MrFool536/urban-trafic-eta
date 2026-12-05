@@ -1,182 +1,133 @@
-# UrbanTTE — Dự đoán thời gian di chuyển trong giao thông đô thị
+# UrbanTTE — Ước lượng thời gian di chuyển
 
-**UrbanTTE (Urban Traffic Travel Time Estimation)** là đồ án ứng dụng **Machine Learning** và **Deep Learning** để dự đoán thời gian hoàn thành chuyến đi dựa trên dữ liệu không gian và thời gian. Dự án bắt đầu với bộ dữ liệu **NYC Taxi Trip Duration** và xây dựng quy trình có thể tái hiện, từ khám phá dữ liệu, tiền xử lý đến huấn luyện và đánh giá mô hình.
+## Giới thiệu
 
-> **Phạm vi hiện tại:** Dự đoán thời lượng chuyến đi dựa trên vị trí đón/trả khách và các thông tin có sẵn tại thời điểm xuất phát. Dự án **chưa** dự đoán toàn bộ tuyến đường GPS và **chưa** tái hiện kiến trúc DeepTTE nguyên bản.
+UrbanTTE là đồ án ứng dụng học máy và học sâu để ước lượng thời gian di chuyển của chuyến taxi. Dự án gồm các mô hình cơ sở trên dữ liệu NYC Taxi và mô hình DeepTTE-inspired sử dụng chuỗi GPS của các hành trình tại Porto.
 
-## 1. Mục tiêu dự án
+Demo hiện hỗ trợ **Porto, Bồ Đào Nha**. Người dùng nhập điểm đi và điểm đến để xem thời gian di chuyển dự đoán, chiều dài tuyến và bản đồ. Thời điểm hiện tại theo giờ Porto được ứng dụng lấy tự động làm đầu vào cho mô hình.
 
-- Tìm hiểu bài toán **Travel Time Estimation (TTE)** dưới dạng **hồi quy có giám sát (Supervised Regression)**.
-- Khám phá, kiểm tra chất lượng và làm sạch dữ liệu giao thông thực tế.
-- Xây dựng các đặc trưng về vị trí địa lý và thời gian.
-- Huấn luyện và so sánh mô hình **Random Forest Regressor** với **Feed Forward Neural Network (ANN)**.
-- Đánh giá kết quả bằng các chỉ số **MAE, RMSE, MAPE và RMSLE**.
-- Nghiên cứu **DeepTTE** làm cơ sở khoa học và xem xét các mô hình dựa trên chuỗi GPS khi có bộ dữ liệu phù hợp.
+## Cài đặt
 
-## 2. Bộ dữ liệu
+Môi trường đã kiểm thử là **Windows với Python 3.12.9**. Danh sách thư viện và phiên bản dùng cho demo nằm trong [requirements-demo.txt](requirements-demo.txt). Các thư viện phục vụ nghiên cứu và phân tích dữ liệu được liệt kê trong [requirements.txt](requirements.txt).
 
-**Bộ dữ liệu chính:** [NYC Taxi Trip Duration — Kaggle](https://www.kaggle.com/competitions/nyc-taxi-trip-duration/data)
+Mở PowerShell tại thư mục chứa `README.md`, tạo môi trường ảo và cài thư viện:
 
-Tập huấn luyện có nhãn bao gồm tọa độ điểm đón/trả khách, thời gian xuất phát, số hành khách và thời gian di chuyển thực tế. Các trường quan trọng:
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-demo.txt
+```
 
-| Trường dữ liệu | Vai trò |
+Đặt ba tệp mô hình đã huấn luyện vào các đường dẫn sau:
+
+```text
+models/porto/deeptte/full/model.pth
+models/porto/deeptte/full/scaler.joblib
+models/porto/deeptte/full/metadata.json
+```
+
+Trọng số và bộ chuẩn hóa (`scaler`) cần được bổ sung riêng vì không được lưu trong Git. Bộ chuẩn hóa của demo sử dụng scikit-learn **1.9.1**; nên cài đúng phiên bản trong `requirements-demo.txt`.
+
+Demo không yêu cầu dataset trên máy, nhưng cần Internet để tìm địa chỉ, lấy tuyến đường và tải nền bản đồ. Việc cài mới toàn bộ thư viện trên một máy trống chưa được kiểm thử.
+
+## Cách chạy
+
+Kiểm tra môi trường, sau đó khởi động API FastAPI và giao diện Streamlit:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 scripts\check_demo.py
+.\.venv\Scripts\python.exe -X utf8 scripts\demo.py start
+```
+
+- Giao diện: [http://127.0.0.1:8502](http://127.0.0.1:8502/)
+- Tài liệu API: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+
+Trên giao diện, chọn điểm đi và điểm đến từ danh sách Porto có sẵn; gõ để lọc danh sách hoặc nhập địa chỉ khác rồi nhấn Enter. Bạn cũng có thể nhập tọa độ theo thứ tự **vĩ độ, kinh độ** (`latitude, longitude`). Sau đó bấm **Tìm đường và dự đoán ETA**. Danh sách gợi ý được chuẩn bị sẵn, chưa tìm kiếm địa điểm trực tiếp khi gõ.
+
+Địa chỉ từ tối đa 20 cặp điểm đi–điểm đến đã dự đoán thành công được giữ trong danh sách gợi ý của hai ô nhập. Chọn lại địa chỉ rồi bấm dự đoán để tính theo thời điểm hiện tại. Lịch sử chỉ nằm trong phiên Streamlit, không lưu qua lần mở lại ứng dụng.
+
+Có thể dùng cặp địa chỉ sau:
+
+| Ô nhập | Nội dung |
 | --- | --- |
-| `pickup_latitude`, `pickup_longitude` | Vị trí xuất phát (Input) |
-| `dropoff_latitude`, `dropoff_longitude` | Vị trí điểm đến (Input) |
-| `pickup_datetime` | Thời gian xuất phát; dùng để trích xuất đặc trưng thời gian (Input) |
-| `passenger_count`, `vendor_id` | Các đặc trưng đầu vào bổ sung |
-| `trip_duration` | Nhãn cần dự đoán (Target), đơn vị **giây** |
-| `dropoff_datetime` | **Không dùng làm Input** vì chỉ biết sau khi kết thúc chuyến đi |
+| Điểm xuất phát | `Rua do Campo Alegre 1191, Porto, Portugal` |
+| Điểm đến | `Alameda Basílio Teles 51, Porto, Portugal` |
 
-**Lưu ý:** Dataset Kaggle này chỉ chứa tọa độ điểm đầu/cuối, **không có chuỗi GPS kèm timestamp của từng chuyến đi**. Vì vậy, chưa thể tái hiện trực tiếp kiến trúc DeepTTE nguyên bản (Geo-Conv + LSTM + Attention + Multi-task Learning) từ dataset này.
+Kết quả gồm thời gian di chuyển do DeepTTE dự đoán, chiều dài tuyến và bản đồ. Thời điểm tính được cập nhật mỗi lần bấm dự đoán; người dùng không cần chọn ngày hoặc giờ khởi hành.
 
-File `test.csv` của cuộc thi Kaggle không có nhãn `trip_duration`. Để đánh giá nội bộ, dự án chia file `train.csv` có nhãn thành ba tập Train/Validation/Test.
+Kiểm tra trạng thái hoặc dừng các dịch vụ đã khởi động bằng script:
 
-## 3. Phương pháp thực hiện
+```powershell
+.\.venv\Scripts\python.exe -X utf8 scripts\demo.py status
+.\.venv\Scripts\python.exe -X utf8 scripts\demo.py stop
+```
+
+## Cấu trúc dự án
 
 ```text
-Dữ liệu NYC Taxi gốc
-         |
-         v
-Khám phá dữ liệu (EDA)
-         |
-         v
-Làm sạch dữ liệu + Feature Engineering
-         |
-         v
-Chia Train / Validation / Test theo thời gian
-         |
-         v
-Random Forest Baseline -> Feed Forward Neural Network
-         |
-         v
-Đánh giá + Phân tích sai số + So sánh mô hình
+src/
+  api/          FastAPI và truy cập dữ liệu kiểm chứng
+  demo/         Giao diện Streamlit, cấu hình và công cụ kiểm tra
+  porto/        Xử lý GPS và các mô hình trên dữ liệu Porto
+  nyc/          Các mô hình cơ sở NYC và phân tích sai số
+  analysis/     Tạo biểu đồ từ kết quả đã lưu
+scripts/        Chạy dịch vụ, kiểm tra môi trường và đánh giá
+tests/          Kiểm thử tự động
+models/         Trọng số, bộ chuẩn hóa và thông tin mô hình
+data/           Dữ liệu và bộ nhớ đệm cục bộ
+results/        Số liệu, biểu đồ và báo cáo thực nghiệm
+dist/           Các tệp sinh ra cục bộ
 ```
 
-### 3.1. Xây dựng đặc trưng (Feature Engineering)
+Tên file Python không có tiền tố số thứ tự. Khi chạy file có dấu cách trong tên, đặt đường dẫn trong dấu nháy, ví dụ `python "src/nyc/read data.py"`.
 
-Những đặc trưng chuẩn bị cho mô hình baseline gồm:
+| File chính | Vai trò |
+| --- | --- |
+| [src/api/main.py](src/api/main.py) | API tìm địa chỉ và dự đoán |
+| [src/demo/app_api.py](src/demo/app_api.py) | Giao diện chính |
+| [src/demo/settings.py](src/demo/settings.py) | Cấu hình dịch vụ và đường dẫn |
+| [train deeptte.py](<src/porto/train deeptte.py>) | Kiến trúc và mã huấn luyện DeepTTE-inspired |
+| [inference.py](src/porto/inference.py) | Suy luận theo quy tắc đã chốt |
+| [evaluate_final_test.py](scripts/evaluate_final_test.py) | Đánh giá các mô hình đã lưu trên tập Test |
 
-- Kinh độ và vĩ độ của điểm xuất phát, điểm đến
-- `pickup_hour`, `pickup_weekday`, `pickup_month` và `is_weekend`
-- `haversine_km`: khoảng cách địa lý đường chim bay, **không phải** quãng đường thực tế của phương tiện
-- `latitude_diff` và `longitude_diff`
-- `passenger_count` và `vendor_id`
+## Kết quả
 
-Chỉ dùng những thông tin có thể biết tại thời điểm đưa ra dự đoán. Đặc biệt, **không đưa `dropoff_datetime`, thời lượng chuyến đi thực tế hoặc các thông tin chỉ quan sát được sau khi kết thúc chuyến đi vào Input** để tránh **Data Leakage** (rò rỉ dữ liệu).
+Dữ liệu Porto sau xử lý được chia theo thời gian thành **1.079.454 chuyến huấn luyện (Train)**, **229.784 chuyến xác thực (Validation)** và **229.849 chuyến kiểm thử (Test)**.
 
-### 3.2. Chia tập dữ liệu
+Bảng dưới trình bày kết quả đánh giá trên toàn bộ tập Test theo quy tắc suy luận **`length_grouped_unpadded_v1`**. Các chuỗi có cùng độ dài được xử lý trong cùng lô, không thêm điểm đệm ngoài độ dài thực. Trọng số mô hình được giữ nguyên trong lượt đánh giá này.
 
-Dự án chia dữ liệu theo **thứ tự thời gian**, với tỷ lệ dự kiến:
+| Mô hình | MAE (giây) | RMSE (giây) | MAPE (%) | RMSLE |
+| --- | ---: | ---: | ---: | ---: |
+| Random Forest | 161,175 | 329,068 | 22,872 | 0,288147 |
+| ANN | 161,512 | 351,835 | 20,869 | 0,290653 |
+| LSTM | 134,949 | 285,852 | 17,553 | 0,253201 |
+| Geo-Conv + LSTM | 133,896 | 264,401 | 17,484 | 0,250271 |
+| DeepTTE-inspired | 123,869 | 244,878 | 16,978 | 0,235301 |
+| Ablation base | 133,932 | 264,409 | 17,401 | 0,251880 |
+| Ablation attention_only | 127,347 | 256,949 | 16,998 | 0,240116 |
+| Ablation local_only | 128,129 | 252,551 | 16,918 | 0,243367 |
+| Ablation full | 123,869 | 244,878 | 16,978 | 0,235301 |
 
-| Tập dữ liệu | Tỷ lệ | Mục đích |
-| --- | --- | --- |
-| Train | 70% | Huấn luyện mô hình |
-| Validation | 15% | Lựa chọn mô hình và điều chỉnh tham số |
-| Test | 15% | Đánh giá cuối cùng |
+DeepTTE-inspired có MAE thấp hơn Random Forest khoảng **23,15%** trong cùng thiết lập đánh giá. DeepTTE-inspired và biến thể `full` có MAE, RMSE và RMSLE thấp nhất trong chín cấu hình; `local_only` có MAPE thấp nhất.
 
-Không sử dụng tập Test để lựa chọn hyperparameters.
+![Kết quả đánh giá trên tập Test](results/report/porto_canonical_test_metrics.png)
 
-## 4. Cấu trúc thư mục
-
-```text
-urban-traffic-eta/
-├── data/
-│   ├── raw/                   # CSV gốc tải từ Kaggle (lưu trên máy)
-│   │   ├── train.csv
-│   │   └── test.csv
-│   └── processed/             # Dữ liệu sau tiền xử lý
-│       ├── train_features.csv
-│       ├── val_features.csv
-│       └── test_features.csv
-├── notebooks/                 # Notebook phân tích dữ liệu (nếu sử dụng)
-├── src/
-│   ├── 01_read_data.py        # Đọc và kiểm tra dữ liệu gốc
-│   ├── 02_eda.py              # Thống kê chất lượng dữ liệu, vẽ biểu đồ
-│   ├── 03_preprocess.py       # Làm sạch, tạo features, chia dữ liệu
-│   └── 04_check_processed.py  # Kiểm tra dữ liệu đã xử lý
-├── models/                    # Lưu mô hình sau huấn luyện
-├── results/                   # Biểu đồ EDA và kết quả đánh giá
-├── requirements.txt
-└── README.md
-```
-
-> File huấn luyện Random Forest (`src/05_train_random_forest.py`) và các file mạng neural đang trong kế hoạch hoặc quá trình phát triển; chưa được liệt kê như những thành phần đã hoàn tất.
-
-## 5. Hướng dẫn cài đặt và chạy dự án
-
-### 5.1. Yêu cầu môi trường
-
-- **Python 3.11 hoặc 3.12**
-
-### 5.2. Tạo và kích hoạt môi trường ảo (Windows PowerShell)
-
-Mở Terminal tại thư mục gốc của project, sau đó chạy:
+Bản nghiệm thu hiện tại đạt **9/9 nhóm kiểm tra**, gồm **135/135 kiểm thử tự động**, **22/22 kiểm tra môi trường** và **7/7 kiểm tra giao diện bằng phản hồi API phát lại**. Chạy bộ kiểm thử với dữ liệu giả nhỏ bằng lệnh:
 
 ```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -v
 ```
 
-Nếu máy không nhận lệnh `py`, thay bằng `python -m venv .venv`.
+- [Báo cáo nghiên cứu](results/report/experiment_summary.md)
+- [Kết quả Final Test chi tiết](results/porto/final_test/length_grouped_unpadded_v1/test_comparison.csv)
+- [Báo cáo nghiệm thu](results/porto/demo/acceptance_20261205_no_prefix.json)
 
-Nếu chưa có file `requirements.txt` phù hợp, có thể cài các thư viện cơ bản:
+Kết quả NYC được lưu riêng trong `results/nyc/` và báo cáo nghiên cứu. Hai bộ dữ liệu có phân phối và đặc trưng khác nhau, nên không dùng MAE để so sánh trực tiếp chất lượng mô hình giữa NYC và Porto.
 
-```powershell
-python -m pip install pandas numpy matplotlib scikit-learn jupyter ipykernel joblib
-```
+## Giới hạn của mô hình
 
-### 5.3. Đọc và tiền xử lý dữ liệu
-
-Chạy các lệnh từ **thư mục gốc của dự án**:
-
-```powershell
-python src\01_read_data.py
-python src\02_eda.py
-python src\03_preprocess.py
-python src\04_check_processed.py
-```
-
-Sau khi chạy:
-
-- Dữ liệu đã xử lý được lưu tại `data/processed/`.
-- Các biểu đồ EDA được lưu tại `results/eda/`.
-
-## 6. Mô hình và đánh giá
-
-| Mô hình | Vai trò | Trạng thái |
-| --- | --- | --- |
-| **Random Forest Regressor** | Baseline Machine Learning | Giai đoạn huấn luyện/đánh giá |
-| **Feed Forward Neural Network (PyTorch)** | So sánh với mô hình Deep Learning cơ bản | Dự kiến triển khai |
-| **LSTM / Mô hình lấy cảm hứng từ DeepTTE** | Mở rộng khi có dữ liệu GPS dạng chuỗi | Đang nghiên cứu; cần dataset trajectory phù hợp |
-
-**Các chỉ số đánh giá:**
-
-- **MAE (Mean Absolute Error):** Sai số tuyệt đối trung bình, tính bằng giây hoặc phút.
-- **RMSE (Root Mean Squared Error):** Sai số căn bậc hai trung bình, nhạy hơn với các dự đoán sai lệch lớn.
-- **MAPE (Mean Absolute Percentage Error):** Sai số phần trăm tuyệt đối trung bình; cần chú ý các chuyến đi rất ngắn.
-- **RMSLE (Root Mean Squared Logarithmic Error):** Sai số trên thang logarithm, sử dụng với các giá trị dự đoán không âm.
-
-Kết quả thực nghiệm sẽ được bổ sung sau khi hoàn thành huấn luyện và đánh giá. **README hiện chưa công bố số liệu độ chính xác của mô hình.**
-
-## 7. Tài liệu nghiên cứu tham khảo
-
-D. Wang, J. Zhang, W. Cao, J. Li, and Y. Zheng, **“When Will You Arrive? Estimating Travel Time Based on Deep Neural Networks,”** *Proceedings of the AAAI Conference on Artificial Intelligence*, 2018.
-
-- **DOI:** https://doi.org/10.1609/aaai.v32i1.11877
-- **Mã nguồn gốc:** https://github.com/UrbComp/DeepTTE
-
-**DeepTTE hiện là công trình tham khảo khoa học**, chưa phải mô hình đã được tái hiện trong repository này.
-
-## 8. Tiến độ dự án
-
-- [x] Xác định bài toán và nghiên cứu bài báo DeepTTE
-- [x] Lựa chọn và tải bộ dữ liệu NYC Taxi Trip Duration
-- [x] Thiết lập Python và đọc dữ liệu bằng Pandas
-- [ ] Thực hiện EDA ban đầu và tạo các biểu đồ phân tích
-- [ ] Tiền xử lý, tạo đặc trưng và chia dữ liệu Train/Validation/Test
-- [ ] Hoàn thành và kiểm chứng mô hình Random Forest
-- [ ] Huấn luyện Feed Forward Neural Network bằng PyTorch
-- [ ] So sánh các mô hình và phân tích sai số
-- [ ] Hoàn thiện báo cáo và chương trình demo
+- Thực nghiệm sử dụng **toàn bộ GPS của hành trình lịch sử đã hoàn thành** (`offline_known_route`). Kết quả trên tập Test chưa xác nhận độ chính xác của demo khi dự đoán trước khởi hành.
+- Nhãn thời gian Porto được suy ra từ chu kỳ ghi GPS 15 giây. Đây là giới hạn đo lường cần lưu ý khi diễn giải kết quả.
+- MAE là sai lệch trung bình trên tập dữ liệu, không phải biên sai số cho từng chuyến. MAPE không phải tỷ lệ dự đoán đúng. So sánh mô hình chưa có kiểm định ý nghĩa thống kê từ nhiều lần huấn luyện.
+- Mô hình được huấn luyện bằng dữ liệu taxi Porto. Chưa kiểm chứng khả năng áp dụng tại Việt Nam hoặc cho phương tiện khác; đầu vào hiện chưa có thông tin giao thông và thời tiết trực tiếp.
+- Dự đoán có thể thay đổi theo thời điểm tính và tuyến do dịch vụ định tuyến trả về. Khả năng tìm địa chỉ và hiển thị bản đồ còn phụ thuộc dịch vụ bên ngoài.
+- DeepTTE-inspired chưa phải bản tái hiện đầy đủ mô hình DeepTTE nguyên bản.

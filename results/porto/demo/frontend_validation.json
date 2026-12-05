@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "streamlit_server_health": "ok",
+  "metrics": {
+    "ETA DeepTTE": "14 phút 43 giây",
+    "Thời gian OSRM tham khảo": "5 phút 26 giây",
+    "Chiều dài tuyến": "3.54 km"
+  },
+  "warnings": [
+    "Dự đoán trên tuyến đường dự kiến. Kết quả Porto Test không áp dụng trực tiếp cho chế độ này.",
+    "Planned route khác GPS lịch sử; Porto Test metrics không áp dụng trực tiếp.",
+    "ETA DeepTTE và OSRM chênh lệch trên 2 lần; đây không phải sai số so với ground truth."
+  ],
+  "caption": [
+    "Nhập địa chỉ quanh Porto hoặc tọa độ theo thứ tự latitude, longitude (ví dụ: 41.14551, -8.61088). Ngày và giờ dùng múi giờ Europe/Lisbon.",
+    "Xuất phát: 03/12/2026 15:16 WET; dự kiến đến: 03/12/2026 15:30:42 WET (Porto).",
+    "Sequence: 19 điểm; tốc độ DeepTTE: 14.44 km/h; tốc độ OSRM: 39.15 km/h",
+    "Đây là dự đoán dựa trên tuyến đường dự kiến, không phải ETA thời gian thực đã được kiểm chứng."
+  ],
+  "legacy_app_sha256": "5a682c29453d549a4615d19058576488148108ef73dcd85162e9d01bb60c153f",
+  "map_rendered": true,
+  "feature_table_rendered": true
+}

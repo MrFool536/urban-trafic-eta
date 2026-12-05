@@ -1,0 +1,62 @@
+{
+  "models/porto/deeptte/full/model.pth": {
+    "size": 252507,
+    "sha256": "8d1d7ed944f17787aa9298538722caf31963080a933d92bb7836773d07edd02d"
+  },
+  "models/porto/deeptte/full/scaler.joblib": {
+    "size": 823,
+    "sha256": "22787c0d255826e5706b61117c375c3fe91bb1963e523d1931fe0ca3480dd501"
+  },
+  "models/porto/deeptte/full/metadata.json": {
+    "size": 713,
+    "sha256": "216583294163d5710c018afb78f2acb7a843e8949c186777d854a9ad9d24b1ca"
+  },
+  "src/porto/08_train_lstm.py": {
+    "size": 19763,
+    "sha256": "8c09dee5555cf9b1f172ff2ddaba8e7d4be0c3b845b5c4539de9e198248814d3"
+  },
+  "src/porto/10_train_deeptte.py": {
+    "size": 25807,
+    "sha256": "fddd7a29572a9f34e7221f3bee399a2ecd0e4cf8a5442e09d7b0e1255c32eba6"
+  },
+  "src/demo/app.py": {
+    "size": 21653,
+    "sha256": "5a682c29453d549a4615d19058576488148108ef73dcd85162e9d01bb60c153f"
+  },
+  "data\\porto\\processed\\lstm_cache\\test_features.bin": {
+    "size": 9193960,
+    "mtime_ns": 1795771398918969800
+  },
+  "data\\porto\\processed\\lstm_cache\\test_metadata.json": {
+    "size": 491,
+    "mtime_ns": 1795771398951999800
+  },
+  "data\\porto\\processed\\lstm_cache\\test_offsets.npy": {
+    "size": 1838928,
+    "mtime_ns": 1795771398949995500
+  },
+  "data\\porto\\processed\\lstm_cache\\test_sequence.bin": {
+    "size": 106667872,
+    "mtime_ns": 1795771398917500600
+  },
+  "data\\porto\\processed\\lstm_cache\\test_targets.bin": {
+    "size": 919396,
+    "mtime_ns": 1795771398918969800
+  },
+  "results\\porto\\final_test\\with_ablations\\test_comparison.csv": {
+    "size": 955,
+    "mtime_ns": 1795771835924508200
+  },
+  "results\\porto\\final_test\\with_ablations\\test_predictions.csv": {
+    "size": 43887918,
+    "mtime_ns": 1795771839251359600
+  },
+  "results\\porto\\final_test\\with_ablations\\test_summary.json": {
+    "size": 2419,
+    "mtime_ns": 1795771839422827600
+  },
+  "data\\porto\\processed\\test.csv": {
+    "size": 226357061,
+    "mtime_ns": 1795276413670146200
+  }
+}

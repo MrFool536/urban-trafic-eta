@@ -1,0 +1,3142 @@
+{
+  "step": "current_demo",
+  "generated_at_utc": "2026-12-04T17:28:47.136627+00:00",
+  "scope": "local_artifacts_and_live_api",
+  "live_requested": true,
+  "live_base_url": "http://127.0.0.1:8000",
+  "status": "pass",
+  "pre_departure_accuracy_verified": false,
+  "notes": [
+    "Final Test metrics are existing recorded offline-known-route results; full Test evaluation was not rerun.",
+    "UI checks replay freshly verified real API responses; they are not browser/network traffic.",
+    "Planned Route accuracy against actual trip times remains unverified. OSRM reference times stay hidden in the demo UI."
+  ],
+  "sections": {
+    "environment": {
+      "generated_at_utc": "2026-12-04T17:28:20.590674+00:00",
+      "project_root": "D:\\261\\ĐATN\\urban-traffic-eta",
+      "python": {
+        "version": "3.12.9",
+        "executable": "D:\\261\\ĐATN\\urban-traffic-eta\\.venv\\Scripts\\python.exe"
+      },
+      "historical_required": true,
+      "checks": [
+        {
+          "name": "python_version",
+          "status": "pass",
+          "details": {
+            "minimum": "3.10",
+            "tested": "3.12.9",
+            "current": "3.12.9"
+          }
+        },
+        {
+          "name": "configuration",
+          "status": "pass",
+          "details": {
+            "api_host": "127.0.0.1",
+            "api_port": 8000,
+            "ui_host": "127.0.0.1",
+            "ui_port": 8502,
+            "api_url": "http://127.0.0.1:8000",
+            "api_bind_url": "http://127.0.0.1:8000",
+            "ui_url": "http://127.0.0.1:8502"
+          }
+        },
+        {
+          "name": "dependency:fastapi",
+          "status": "pass",
+          "details": {
+            "module": "fastapi",
+            "distribution": "fastapi",
+            "version": "0.165.1"
+          }
+        },
+        {
+          "name": "dependency:uvicorn",
+          "status": "pass",
+          "details": {
+            "module": "uvicorn",
+            "distribution": "uvicorn",
+            "version": "0.55.0"
+          }
+        },
+        {
+          "name": "dependency:pydantic",
+          "status": "pass",
+          "details": {
+            "module": "pydantic",
+            "distribution": "pydantic",
+            "version": "2.14.4"
+          }
+        },
+        {
+          "name": "dependency:requests",
+          "status": "pass",
+          "details": {
+            "module": "requests",
+            "distribution": "requests",
+            "version": "2.34.2"
+          }
+        },
+        {
+          "name": "dependency:torch",
+          "status": "pass",
+          "details": {
+            "module": "torch",
+            "distribution": "torch",
+            "version": "2.15.0+cpu"
+          }
+        },
+        {
+          "name": "dependency:joblib",
+          "status": "pass",
+          "details": {
+            "module": "joblib",
+            "distribution": "joblib",
+            "version": "1.6.0"
+          }
+        },
+        {
+          "name": "dependency:numpy",
+          "status": "pass",
+          "details": {
+            "module": "numpy",
+            "distribution": "numpy",
+            "version": "2.5.4"
+          }
+        },
+        {
+          "name": "dependency:pandas",
+          "status": "pass",
+          "details": {
+            "module": "pandas",
+            "distribution": "pandas",
+            "version": "3.1.1"
+          }
+        },
+        {
+          "name": "dependency:scikit-learn",
+          "status": "pass",
+          "details": {
+            "module": "sklearn",
+            "distribution": "scikit-learn",
+            "version": "1.9.1"
+          }
+        },
+        {
+          "name": "dependency:streamlit",
+          "status": "pass",
+          "details": {
+            "module": "streamlit",
+            "distribution": "streamlit",
+            "version": "1.68.0"
+          }
+        },
+        {
+          "name": "dependency:pydeck",
+          "status": "pass",
+          "details": {
+            "module": "pydeck",
+            "distribution": "pydeck",
+            "version": "0.9.3"
+          }
+        },
+        {
+          "name": "dependency:tzdata",
+          "status": "pass",
+          "details": {
+            "module": "tzdata",
+            "distribution": "tzdata",
+            "version": "2026.6"
+          }
+        },
+        {
+          "name": "dependency:psutil",
+          "status": "pass",
+          "details": {
+            "module": "psutil",
+            "distribution": "psutil",
+            "version": "7.2.2"
+          }
+        },
+        {
+          "name": "dependency:httpx",
+          "status": "pass",
+          "details": {
+            "module": "httpx",
+            "distribution": "httpx",
+            "version": "0.28.1"
+          }
+        },
+        {
+          "name": "porto_timezone",
+          "status": "pass",
+          "details": {
+            "zone": "Europe/Lisbon"
+          }
+        },
+        {
+          "name": "source_files",
+          "status": "pass",
+          "details": {
+            "files": [
+              "src/api/main.py",
+              "src/api/historical.py",
+              "src/demo/app_api.py",
+              "src/demo/settings.py",
+              "src/porto/08_train_lstm.py",
+              "src/porto/10_train_deeptte.py",
+              "src/porto/inference.py"
+            ],
+            "syntax": "valid; modules were not executed"
+          }
+        },
+        {
+          "name": "model_files",
+          "status": "pass",
+          "details": {
+            "directory": "D:\\261\\ĐATN\\urban-traffic-eta\\models\\porto\\deeptte\\full",
+            "files_bytes": {
+              "model.pth": 252507,
+              "scaler.joblib": 823,
+              "metadata.json": 713
+            },
+            "model_weights_loaded": false
+          }
+        },
+        {
+          "name": "model_feature_schema",
+          "status": "pass",
+          "details": {
+            "features": [
+              "pickup_hour_utc",
+              "pickup_weekday_utc",
+              "pickup_month_utc",
+              "is_weekend_utc",
+              "pickup_longitude",
+              "pickup_latitude",
+              "dropoff_longitude",
+              "dropoff_latitude",
+              "straight_line_km",
+              "route_distance_km"
+            ],
+            "sequence_features": [
+              "x_km",
+              "y_km",
+              "dx_km",
+              "dy_km"
+            ],
+            "cache_version": 1,
+            "train_rows": 1079454,
+            "target_transform": "log1p"
+          }
+        },
+        {
+          "name": "scaler_compatibility",
+          "status": "pass",
+          "details": {
+            "artifact_scikit_learn": "1.9.1",
+            "runtime_scikit_learn": "1.9.1",
+            "version_check": "StandardScaler unpickle compatibility warning",
+            "inconsistent_version_warnings": [],
+            "features": 10
+          }
+        },
+        {
+          "name": "historical_metadata",
+          "status": "pass",
+          "details": {
+            "rows": 229849,
+            "points": 6666742,
+            "source_bytes": 226357061,
+            "validation": "metadata, source signature, file sizes, offsets, CSV header",
+            "note": "Không quét toàn bộ CSV hoặc nội dung sequence; backend sẽ kiểm tra chi tiết khi mở Historical."
+          }
+        }
+      ],
+      "configuration": {
+        "api_host": "127.0.0.1",
+        "api_port": 8000,
+        "ui_host": "127.0.0.1",
+        "ui_port": 8502,
+        "api_url": "http://127.0.0.1:8000",
+        "api_bind_url": "http://127.0.0.1:8000",
+        "ui_url": "http://127.0.0.1:8502"
+      },
+      "status": "pass"
+    },
+    "model_evidence": {
+      "status": "pass",
+      "checks": [
+        {
+          "name": "source:test_summary",
+          "status": "pass",
+          "details": {
+            "relative_path": "results/porto/final_test/length_grouped_unpadded_v1/test_summary.json",
+            "sha256": "8ac4c8b49477ff5c84a692ab89abb03a42c5fee5d9f089bbf869a48697c80586",
+            "size_bytes": 38992
+          }
+        },
+        {
+          "name": "source:test_comparison",
+          "status": "pass",
+          "details": {
+            "relative_path": "results/porto/final_test/length_grouped_unpadded_v1/test_comparison.csv",
+            "sha256": "a65433e47c0b113e447c4fea24fbb5a21593d6bc551b9c178e1a9e8408954b26",
+            "size_bytes": 1406
+          }
+        },
+        {
+          "name": "source:model_metadata",
+          "status": "pass",
+          "details": {
+            "relative_path": "models/porto/deeptte/full/metadata.json",
+            "sha256": "216583294163d5710c018afb78f2acb7a843e8949c186777d854a9ad9d24b1ca",
+            "size_bytes": 713
+          }
+        },
+        {
+          "name": "source:policy_freeze",
+          "status": "pass",
+          "details": {
+            "relative_path": "results/porto/demo/inference_policy_freeze.json",
+            "sha256": "391a9b9f0c435f7eaa02edc97b02c3908310408af3dd285758885acc70bd91cf",
+            "size_bytes": 2693
+          }
+        },
+        {
+          "name": "recorded_training_contract",
+          "status": "pass",
+          "details": {
+            "split_rows": {
+              "train": 1079454,
+              "validation": 229784,
+              "test": 229849
+            },
+            "features": [
+              "pickup_hour_utc",
+              "pickup_weekday_utc",
+              "pickup_month_utc",
+              "is_weekend_utc",
+              "pickup_longitude",
+              "pickup_latitude",
+              "dropoff_longitude",
+              "dropoff_latitude",
+              "straight_line_km",
+              "route_distance_km"
+            ],
+            "training_use_evidence": "Declarations in model metadata and Test summary agree; no training run was audited."
+          }
+        },
+        {
+          "name": "recorded_metric_consistency",
+          "status": "pass",
+          "details": {
+            "main_models": [
+              "Random Forest",
+              "ANN",
+              "LSTM",
+              "Geo-Conv + LSTM",
+              "DeepTTE-inspired"
+            ],
+            "models_checked": 9,
+            "absolute_tolerance": 1e-09,
+            "all_metrics_finite_positive": true
+          }
+        }
+      ],
+      "dataset": "Porto Taxi Trajectory",
+      "experiment": "offline_known_route",
+      "recorded_only": true,
+      "pre_departure_accuracy_verified": false,
+      "recorded_metrics": {
+        "Random Forest": {
+          "MAE_seconds": 161.17471909003734,
+          "RMSE_seconds": 329.0676471683328,
+          "MAPE_percent": 22.871709654627274,
+          "RMSLE": 0.2881465460714718
+        },
+        "ANN": {
+          "MAE_seconds": 161.51233323625632,
+          "RMSE_seconds": 351.83458241777663,
+          "MAPE_percent": 20.869371078293934,
+          "RMSLE": 0.29065349228110837
+        },
+        "LSTM": {
+          "MAE_seconds": 134.9487083499464,
+          "RMSE_seconds": 285.8521982489154,
+          "MAPE_percent": 17.552623672871352,
+          "RMSLE": 0.2532008827605929
+        },
+        "Geo-Conv + LSTM": {
+          "MAE_seconds": 133.8962170602188,
+          "RMSE_seconds": 264.40078996088005,
+          "MAPE_percent": 17.48398428376008,
+          "RMSLE": 0.2502708072708084
+        },
+        "DeepTTE-inspired": {
+          "MAE_seconds": 123.86907720564952,
+          "RMSE_seconds": 244.87825612975618,
+          "MAPE_percent": 16.97785024558882,
+          "RMSLE": 0.2353013668458708
+        }
+      },
+      "ablation_metrics": {
+        "Ablation base": {
+          "MAE_seconds": 133.93233964843546,
+          "RMSE_seconds": 264.40933248328867,
+          "MAPE_percent": 17.400866558117784,
+          "RMSLE": 0.2518799706098485
+        },
+        "Ablation attention_only": {
+          "MAE_seconds": 127.34706052751561,
+          "RMSE_seconds": 256.9489708173872,
+          "MAPE_percent": 16.99821062726409,
+          "RMSLE": 0.24011607533697543
+        },
+        "Ablation local_only": {
+          "MAE_seconds": 128.12857245886258,
+          "RMSE_seconds": 252.55069919392994,
+          "MAPE_percent": 16.918089017076944,
+          "RMSLE": 0.24336703234728307
+        },
+        "Ablation full": {
+          "MAE_seconds": 123.86907720564952,
+          "RMSE_seconds": 244.87825612975618,
+          "MAPE_percent": 16.97785024558882,
+          "RMSLE": 0.2353013668458708
+        }
+      },
+      "sources": [
+        {
+          "relative_path": "results/porto/final_test/length_grouped_unpadded_v1/test_summary.json",
+          "sha256": "8ac4c8b49477ff5c84a692ab89abb03a42c5fee5d9f089bbf869a48697c80586",
+          "size_bytes": 38992
+        },
+        {
+          "relative_path": "results/porto/final_test/length_grouped_unpadded_v1/test_comparison.csv",
+          "sha256": "a65433e47c0b113e447c4fea24fbb5a21593d6bc551b9c178e1a9e8408954b26",
+          "size_bytes": 1406
+        },
+        {
+          "relative_path": "models/porto/deeptte/full/metadata.json",
+          "sha256": "216583294163d5710c018afb78f2acb7a843e8949c186777d854a9ad9d24b1ca",
+          "size_bytes": 713
+        },
+        {
+          "relative_path": "results/porto/demo/inference_policy_freeze.json",
+          "sha256": "391a9b9f0c435f7eaa02edc97b02c3908310408af3dd285758885acc70bd91cf",
+          "size_bytes": 2693
+        }
+      ],
+      "scope_note": "Các chỉ số đã ghi nhận thuộc Porto offline known-route: mô hình nhận tuyến GPS của chuyến đi đã hoàn thành. Không xác nhận độ chính xác Planned Route, giao thông thời gian thực hoặc địa chỉ Việt Nam; không so trực tiếp MAE với NYC. Lần kiểm tra này không huấn luyện, chạy lại Test hoặc kiểm chứng độc lập cờ sử dụng Test.",
+      "inference_policy": "length_grouped_unpadded_v1",
+      "frozen_artifacts": {
+        "models/porto/deeptte/full/model.pth": "8d1d7ed944f17787aa9298538722caf31963080a933d92bb7836773d07edd02d",
+        "models/porto/deeptte/full/scaler.joblib": "22787c0d255826e5706b61117c375c3fe91bb1963e523d1931fe0ca3480dd501",
+        "src/porto/inference.py": "8a5ab16b9a54ce76a574d0884ebb4f7fb02fd152b6e19dbc4550e55cc4d79862"
+      },
+      "split_rows": {
+        "train": 1079454,
+        "validation": 229784,
+        "test": 229849
+      },
+      "training_features": [
+        "pickup_hour_utc",
+        "pickup_weekday_utc",
+        "pickup_month_utc",
+        "is_weekend_utc",
+        "pickup_longitude",
+        "pickup_latitude",
+        "dropoff_longitude",
+        "dropoff_latitude",
+        "straight_line_km",
+        "route_distance_km"
+      ],
+      "used_test_for_training": false,
+      "metric_improvement_percent_vs_baseline": {
+        "Random Forest": {
+          "MAE_seconds": 23.146087733242894,
+          "RMSE_seconds": 25.58422007238834,
+          "MAPE_percent": 25.769212262827253,
+          "RMSLE": 18.339688587658195
+        },
+        "ANN": {
+          "MAE_seconds": 23.306737805306277,
+          "RMSE_seconds": 30.399605846880057,
+          "MAPE_percent": 18.647044120810403,
+          "RMSLE": 19.044025585525468
+        },
+        "LSTM": {
+          "MAE_seconds": 8.210253569500935,
+          "RMSE_seconds": 14.333960826664615,
+          "MAPE_percent": 3.2745727248222196,
+          "RMSLE": 7.069294435140843
+        },
+        "Geo-Conv + LSTM": {
+          "MAE_seconds": 7.488740215908894,
+          "RMSE_seconds": 7.383689675818427,
+          "MAPE_percent": 2.8948438179584812,
+          "RMSLE": 5.981297055049556
+        }
+      },
+      "mae_reduction_percent": {
+        "Random Forest": 23.146087733242894,
+        "ANN": 23.306737805306277,
+        "LSTM": 8.210253569500935,
+        "Geo-Conv + LSTM": 7.488740215908894
+      },
+      "comparison_definition": {
+        "lower_is_better": [
+          "MAE_seconds",
+          "RMSE_seconds",
+          "MAPE_percent",
+          "RMSLE"
+        ],
+        "formula": "100 * (baseline_metric - DeepTTE_metric) / baseline_metric",
+        "interpretation": "Positive values mean a lower error; negative values mean a higher error."
+      },
+      "local_only_better_metrics": [
+        "MAPE_percent"
+      ],
+      "ablation_note": "Ablation local_only có lỗi thấp hơn full ở: MAPE_percent. Không kết luận full tốt nhất trên mọi chỉ số.",
+      "statistical_significance_verified": false
+    },
+    "unit_tests": {
+      "status": "pass",
+      "tests_run": 132,
+      "return_code": 0,
+      "command": [
+        "D:\\261\\ĐATN\\urban-traffic-eta\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "D:\\261\\ĐATN\\urban-traffic-eta\\tests"
+      ],
+      "output_tail": "Preflight: xác nhận checkpoint, metadata và phiên bản sklearn trước khi đọc Test...\nD:\\261\\ĐATN\\urban-traffic-eta\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n  from starlette.testclient import TestClient as TestClient  # noqa\n....................2026-12-05 00:28:36.830 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n.2026-12-05 00:28:37.491 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n.2026-12-05 00:28:37.779 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n..2026-12-05 00:28:38.315 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n.2026-12-05 00:28:38.543 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n.2026-12-05 00:28:38.857 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n.2026-12-05 00:28:39.158 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n.2026-12-05 00:28:39.508 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n....................................................D:\\261\\ĐATN\\urban-traffic-eta\\scripts\\evaluate_final_test.py:313: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.\n  frame = pd.read_csv(self.source, usecols=[\"trip_id\", \"duration_seconds\", *features],\n..D:\\261\\ĐATN\\urban-traffic-eta\\scripts\\evaluate_final_test.py:313: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.\n  frame = pd.read_csv(self.source, usecols=[\"trip_id\", \"duration_seconds\", *features],\n.......D:\\261\\ĐATN\\urban-traffic-eta\\scripts\\evaluate_final_test.py:313: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.\n  frame = pd.read_csv(self.source, usecols=[\"trip_id\", \"duration_seconds\", *features],\n...........................................\n----------------------------------------------------------------------\nRan 132 tests in 5.759s\n\nOK\n"
+    },
+    "planned_replay": {
+      "status": "pass",
+      "checks": [
+        {
+          "name": "health_and_swagger",
+          "status": "pass",
+          "details": {
+            "health": {
+              "status": "ok",
+              "model": "DeepTTE-inspired",
+              "inference_policy": "length_grouped_unpadded_v1",
+              "train_rows": 1079454,
+              "runtime_device": "cpu",
+              "mode": "offline_trained_planned_route_demo",
+              "supported_modes": [
+                "offline_historical_route",
+                "planned_route_experimental"
+              ],
+              "historical_loaded": false
+            },
+            "swagger_status": 200
+          }
+        },
+        {
+          "name": "saved_route_real_model_inference",
+          "status": "pass",
+          "details": {
+            "eta_seconds": 882.867,
+            "osrm_seconds": 326.0,
+            "sequence_points": 19
+          }
+        },
+        {
+          "name": "ten_attributes_and_four_sequence_features",
+          "status": "pass",
+          "details": {
+            "tabular_features": [
+              "pickup_hour_utc",
+              "pickup_weekday_utc",
+              "pickup_month_utc",
+              "is_weekend_utc",
+              "pickup_longitude",
+              "pickup_latitude",
+              "dropoff_longitude",
+              "dropoff_latitude",
+              "straight_line_km",
+              "route_distance_km"
+            ],
+            "sequence_shape": [
+              19,
+              4
+            ]
+          }
+        },
+        {
+          "name": "same_route_and_departure_old_demo_parity",
+          "status": "pass",
+          "details": {
+            "old_demo_eta_seconds": 882.8091975748426,
+            "saved_old_demo_eta_seconds": 882.8091975748426,
+            "api_eta_seconds": 882.867,
+            "api_minus_old_seconds": 0.0578024251573197,
+            "tolerance_seconds": 1.0,
+            "maximum_sample_difference_degrees": 4.940681872511732e-07,
+            "maximum_sequence_difference_km": 0.00010196119546890259,
+            "explanation": "The API rounds resampled coordinates to six decimals, as Train does; the old demo keeps interpolation precision."
+          }
+        },
+        {
+          "name": "exact_training_resampling",
+          "status": "pass",
+          "details": {
+            "exact_match": true,
+            "points": 19,
+            "rounding_decimals": 6
+          }
+        },
+        {
+          "name": "scaler_version_compatibility",
+          "status": "pass",
+          "details": {
+            "artifact_scikit_learn": "1.9.1",
+            "runtime_scikit_learn": "1.9.1",
+            "inconsistent_version_warnings": []
+          }
+        },
+        {
+          "name": "lifespan_loads_model_once",
+          "status": "pass",
+          "details": {
+            "load_pipeline_calls": 1
+          }
+        },
+        {
+          "name": "old_demo_file_unchanged",
+          "status": "pass",
+          "details": {
+            "sha256": "5a682c29453d549a4615d19058576488148108ef73dcd85162e9d01bb60c153f"
+          }
+        }
+      ],
+      "old_demo_sha256": "5a682c29453d549a4615d19058576488148108ef73dcd85162e9d01bb60c153f",
+      "snapshot": {
+        "path": "results\\porto\\demo\\planned_route_snapshot.json",
+        "departure_at": "2026-12-03T15:27:00+00:00",
+        "geometry_points": 215
+      },
+      "replay_response": {
+        "mode": "planned_route_experimental",
+        "model_name": "DeepTTE-inspired",
+        "inference_policy": "length_grouped_unpadded_v1",
+        "eta_seconds": 882.867,
+        "predicted_arrival_local": "2026-12-03T15:41:42.866514+00:00",
+        "osrm_seconds": 326.0,
+        "model_speed_kmh": 14.444,
+        "osrm_speed_kmh": 39.156,
+        "model_route_distance_km": 3.54226,
+        "osrm_route_distance_km": 3.5458,
+        "straight_line_km": 2.206627,
+        "sequence_points": 19,
+        "route_geometry": [
+          [
+            -8.610882,
+            41.14551
+          ],
+          [
+            -8.610841,
+            41.145784
+          ],
+          [
+            -8.610832,
+            41.14584
+          ],
+          [
+            -8.610785,
+            41.14592
+          ],
+          [
+            -8.610761,
+            41.145968
+          ],
+          [
+            -8.610725,
+            41.14601
+          ],
+          [
+            -8.610717,
+            41.146019
+          ],
+          [
+            -8.610668,
+            41.146048
+          ],
+          [
+            -8.610654,
+            41.146055
+          ],
+          [
+            -8.610549,
+            41.146114
+          ],
+          [
+            -8.610353,
+            41.146222
+          ],
+          [
+            -8.610289,
+            41.146259
+          ],
+          [
+            -8.609768,
+            41.146594
+          ],
+          [
+            -8.609672,
+            41.146653
+          ],
+          [
+            -8.609565,
+            41.146714
+          ],
+          [
+            -8.609492,
+            41.146749
+          ],
+          [
+            -8.609327,
+            41.146776
+          ],
+          [
+            -8.609086,
+            41.146801
+          ],
+          [
+            -8.609036,
+            41.146813
+          ],
+          [
+            -8.609009,
+            41.146828
+          ],
+          [
+            -8.608955,
+            41.146907
+          ],
+          [
+            -8.608728,
+            41.147292
+          ],
+          [
+            -8.60866,
+            41.147403
+          ],
+          [
+            -8.608811,
+            41.147429
+          ],
+          [
+            -8.60886,
+            41.147439
+          ],
+          [
+            -8.609316,
+            41.147534
+          ],
+          [
+            -8.609353,
+            41.147542
+          ],
+          [
+            -8.609429,
+            41.147557
+          ],
+          [
+            -8.610725,
+            41.147805
+          ],
+          [
+            -8.610774,
+            41.147814
+          ],
+          [
+            -8.610942,
+            41.147843
+          ],
+          [
+            -8.611063,
+            41.14786
+          ],
+          [
+            -8.611113,
+            41.147867
+          ],
+          [
+            -8.611286,
+            41.147888
+          ],
+          [
+            -8.611384,
+            41.147896
+          ],
+          [
+            -8.611481,
+            41.147903
+          ],
+          [
+            -8.612017,
+            41.147941
+          ],
+          [
+            -8.612081,
+            41.147946
+          ],
+          [
+            -8.612159,
+            41.147952
+          ],
+          [
+            -8.612287,
+            41.148027
+          ],
+          [
+            -8.612395,
+            41.14806
+          ],
+          [
+            -8.612966,
+            41.148202
+          ],
+          [
+            -8.613072,
+            41.148223
+          ],
+          [
+            -8.61322,
+            41.148246
+          ],
+          [
+            -8.613472,
+            41.148275
+          ],
+          [
+            -8.61381,
+            41.148309
+          ],
+          [
+            -8.614259,
+            41.148342
+          ],
+          [
+            -8.614553,
+            41.148356
+          ],
+          [
+            -8.614914,
+            41.148367
+          ],
+          [
+            -8.61519,
+            41.148369
+          ],
+          [
+            -8.615618,
+            41.148364
+          ],
+          [
+            -8.615832,
+            41.148357
+          ],
+          [
+            -8.615999,
+            41.148349
+          ],
+          [
+            -8.616277,
+            41.148332
+          ],
+          [
+            -8.616486,
+            41.148316
+          ],
+          [
+            -8.61677,
+            41.14829
+          ],
+          [
+            -8.61705,
+            41.148258
+          ],
+          [
+            -8.617523,
+            41.148198
+          ],
+          [
+            -8.618218,
+            41.148106
+          ],
+          [
+            -8.618804,
+            41.148003
+          ],
+          [
+            -8.619132,
+            41.147958
+          ],
+          [
+            -8.619472,
+            41.147917
+          ],
+          [
+            -8.619617,
+            41.147895
+          ],
+          [
+            -8.619678,
+            41.147881
+          ],
+          [
+            -8.61975,
+            41.147862
+          ],
+          [
+            -8.619818,
+            41.147835
+          ],
+          [
+            -8.619884,
+            41.147803
+          ],
+          [
+            -8.619944,
+            41.147769
+          ],
+          [
+            -8.619981,
+            41.147743
+          ],
+          [
+            -8.620037,
+            41.147698
+          ],
+          [
+            -8.620259,
+            41.147507
+          ],
+          [
+            -8.620283,
+            41.147488
+          ],
+          [
+            -8.620302,
+            41.147474
+          ],
+          [
+            -8.620316,
+            41.147466
+          ],
+          [
+            -8.620351,
+            41.147449
+          ],
+          [
+            -8.62037,
+            41.147441
+          ],
+          [
+            -8.62039,
+            41.147435
+          ],
+          [
+            -8.620419,
+            41.147428
+          ],
+          [
+            -8.620447,
+            41.147423
+          ],
+          [
+            -8.620473,
+            41.147421
+          ],
+          [
+            -8.620497,
+            41.14742
+          ],
+          [
+            -8.620529,
+            41.147421
+          ],
+          [
+            -8.620572,
+            41.147425
+          ],
+          [
+            -8.62129,
+            41.147519
+          ],
+          [
+            -8.621467,
+            41.147498
+          ],
+          [
+            -8.621848,
+            41.147563
+          ],
+          [
+            -8.622061,
+            41.147613
+          ],
+          [
+            -8.622152,
+            41.147637
+          ],
+          [
+            -8.622489,
+            41.147723
+          ],
+          [
+            -8.622549,
+            41.147739
+          ],
+          [
+            -8.622606,
+            41.147755
+          ],
+          [
+            -8.622664,
+            41.147771
+          ],
+          [
+            -8.62283,
+            41.147816
+          ],
+          [
+            -8.62287,
+            41.147826
+          ],
+          [
+            -8.623708,
+            41.148053
+          ],
+          [
+            -8.623892,
+            41.148106
+          ],
+          [
+            -8.624067,
+            41.148171
+          ],
+          [
+            -8.62417,
+            41.148211
+          ],
+          [
+            -8.624275,
+            41.148249
+          ],
+          [
+            -8.62441,
+            41.148296
+          ],
+          [
+            -8.62468,
+            41.148433
+          ],
+          [
+            -8.625104,
+            41.148588
+          ],
+          [
+            -8.625189,
+            41.148627
+          ],
+          [
+            -8.625387,
+            41.148721
+          ],
+          [
+            -8.625444,
+            41.148782
+          ],
+          [
+            -8.625498,
+            41.148836
+          ],
+          [
+            -8.625502,
+            41.148863
+          ],
+          [
+            -8.625598,
+            41.149277
+          ],
+          [
+            -8.625647,
+            41.149493
+          ],
+          [
+            -8.625787,
+            41.150109
+          ],
+          [
+            -8.625794,
+            41.150139
+          ],
+          [
+            -8.625914,
+            41.150658
+          ],
+          [
+            -8.625946,
+            41.150776
+          ],
+          [
+            -8.625949,
+            41.150797
+          ],
+          [
+            -8.625953,
+            41.150815
+          ],
+          [
+            -8.625953,
+            41.150854
+          ],
+          [
+            -8.625819,
+            41.151306
+          ],
+          [
+            -8.625812,
+            41.151387
+          ],
+          [
+            -8.625824,
+            41.151453
+          ],
+          [
+            -8.625909,
+            41.15171
+          ],
+          [
+            -8.626064,
+            41.15218
+          ],
+          [
+            -8.626114,
+            41.152314
+          ],
+          [
+            -8.626133,
+            41.152384
+          ],
+          [
+            -8.626206,
+            41.152646
+          ],
+          [
+            -8.626229,
+            41.152717
+          ],
+          [
+            -8.626248,
+            41.152777
+          ],
+          [
+            -8.626454,
+            41.153423
+          ],
+          [
+            -8.62671,
+            41.154224
+          ],
+          [
+            -8.626678,
+            41.154288
+          ],
+          [
+            -8.62669,
+            41.15433
+          ],
+          [
+            -8.626698,
+            41.154362
+          ],
+          [
+            -8.626743,
+            41.154493
+          ],
+          [
+            -8.62676,
+            41.154547
+          ],
+          [
+            -8.626824,
+            41.154586
+          ],
+          [
+            -8.626866,
+            41.154715
+          ],
+          [
+            -8.626877,
+            41.154754
+          ],
+          [
+            -8.626902,
+            41.154841
+          ],
+          [
+            -8.626952,
+            41.154977
+          ],
+          [
+            -8.626963,
+            41.154998
+          ],
+          [
+            -8.626986,
+            41.155041
+          ],
+          [
+            -8.627029,
+            41.155112
+          ],
+          [
+            -8.627085,
+            41.155182
+          ],
+          [
+            -8.627195,
+            41.155323
+          ],
+          [
+            -8.627422,
+            41.155611
+          ],
+          [
+            -8.627439,
+            41.155632
+          ],
+          [
+            -8.627464,
+            41.155665
+          ],
+          [
+            -8.627504,
+            41.155716
+          ],
+          [
+            -8.627579,
+            41.15581
+          ],
+          [
+            -8.628001,
+            41.156341
+          ],
+          [
+            -8.62844,
+            41.156894
+          ],
+          [
+            -8.628462,
+            41.156921
+          ],
+          [
+            -8.62857,
+            41.157079
+          ],
+          [
+            -8.628419,
+            41.157148
+          ],
+          [
+            -8.628286,
+            41.157235
+          ],
+          [
+            -8.628175,
+            41.157338
+          ],
+          [
+            -8.628089,
+            41.157454
+          ],
+          [
+            -8.628031,
+            41.157579
+          ],
+          [
+            -8.627988,
+            41.157726
+          ],
+          [
+            -8.627965,
+            41.157813
+          ],
+          [
+            -8.627944,
+            41.157886
+          ],
+          [
+            -8.627931,
+            41.157964
+          ],
+          [
+            -8.627928,
+            41.158043
+          ],
+          [
+            -8.627936,
+            41.158122
+          ],
+          [
+            -8.627955,
+            41.1582
+          ],
+          [
+            -8.627984,
+            41.158276
+          ],
+          [
+            -8.627998,
+            41.158306
+          ],
+          [
+            -8.628057,
+            41.1584
+          ],
+          [
+            -8.628133,
+            41.158508
+          ],
+          [
+            -8.628235,
+            41.158603
+          ],
+          [
+            -8.628354,
+            41.158687
+          ],
+          [
+            -8.628487,
+            41.158758
+          ],
+          [
+            -8.628632,
+            41.158814
+          ],
+          [
+            -8.628785,
+            41.158855
+          ],
+          [
+            -8.628951,
+            41.158877
+          ],
+          [
+            -8.629061,
+            41.158887
+          ],
+          [
+            -8.629179,
+            41.158891
+          ],
+          [
+            -8.629302,
+            41.15888
+          ],
+          [
+            -8.629405,
+            41.158866
+          ],
+          [
+            -8.629505,
+            41.158845
+          ],
+          [
+            -8.629603,
+            41.158817
+          ],
+          [
+            -8.629696,
+            41.158781
+          ],
+          [
+            -8.629861,
+            41.158692
+          ],
+          [
+            -8.629947,
+            41.158622
+          ],
+          [
+            -8.630026,
+            41.158548
+          ],
+          [
+            -8.630096,
+            41.158469
+          ],
+          [
+            -8.630159,
+            41.158387
+          ],
+          [
+            -8.630194,
+            41.158333
+          ],
+          [
+            -8.630226,
+            41.158278
+          ],
+          [
+            -8.630249,
+            41.158265
+          ],
+          [
+            -8.630274,
+            41.158255
+          ],
+          [
+            -8.6303,
+            41.158245
+          ],
+          [
+            -8.630318,
+            41.15824
+          ],
+          [
+            -8.630335,
+            41.158235
+          ],
+          [
+            -8.63036,
+            41.158232
+          ],
+          [
+            -8.630401,
+            41.158227
+          ],
+          [
+            -8.630443,
+            41.158228
+          ],
+          [
+            -8.630517,
+            41.158237
+          ],
+          [
+            -8.630556,
+            41.158244
+          ],
+          [
+            -8.630937,
+            41.158307
+          ],
+          [
+            -8.631761,
+            41.158443
+          ],
+          [
+            -8.631737,
+            41.15854
+          ],
+          [
+            -8.631686,
+            41.15872
+          ],
+          [
+            -8.631656,
+            41.158808
+          ],
+          [
+            -8.631576,
+            41.158956
+          ],
+          [
+            -8.631522,
+            41.159036
+          ],
+          [
+            -8.631385,
+            41.159175
+          ],
+          [
+            -8.631245,
+            41.15929
+          ],
+          [
+            -8.631064,
+            41.159399
+          ],
+          [
+            -8.630889,
+            41.159498
+          ],
+          [
+            -8.630593,
+            41.15935
+          ],
+          [
+            -8.630473,
+            41.159292
+          ],
+          [
+            -8.63049,
+            41.159266
+          ],
+          [
+            -8.63051,
+            41.159244
+          ],
+          [
+            -8.630321,
+            41.158998
+          ],
+          [
+            -8.630477,
+            41.158781
+          ]
+        ],
+        "tabular_features": {
+          "pickup_hour_utc": 15.0,
+          "pickup_weekday_utc": 3.0,
+          "pickup_month_utc": 12.0,
+          "is_weekend_utc": 0.0,
+          "pickup_longitude": -8.610882,
+          "pickup_latitude": 41.14551,
+          "dropoff_longitude": -8.630477,
+          "dropoff_latitude": 41.158781,
+          "straight_line_km": 2.206627462734586,
+          "route_distance_km": 3.5422597445737347
+        },
+        "warnings": [
+          "Planned route khác GPS lịch sử; Porto Test metrics không áp dụng trực tiếp.",
+          "ETA DeepTTE và OSRM chênh lệch trên 2 lần; đây không phải sai số so với ground truth."
+        ],
+        "note": "Đây là dự đoán dựa trên tuyến đường dự kiến, không phải ETA thời gian thực đã được kiểm chứng."
+      }
+    },
+    "historical_replay": {
+      "status": "pass",
+      "checks": [
+        {
+          "name": "historical_info_and_test_cache_contract",
+          "status": "pass",
+          "details": {
+            "total_trips": 229849,
+            "index_min": 0,
+            "index_max": 229848,
+            "split": "test",
+            "geometry_source": "processed_test_trajectory",
+            "note": "Hành trình GPS Porto Test đã hoàn thành, có thời lượng thực tế để đối chiếu. Bản đồ nối các điểm GPS đã xử lý; không nắn tuyến theo đường phố."
+          }
+        },
+        {
+          "name": "historical_real_cache_old_demo_exact_input_parity",
+          "status": "pass",
+          "details": {
+            "trips": [
+              {
+                "trip_index": 0,
+                "trip_id": "1399776768620000453",
+                "sequence_points": 13,
+                "old_eta_seconds": 426.89994249679705,
+                "api_eta_seconds": 426.9,
+                "api_minus_old_seconds": 5.750320292463584e-05,
+                "actual_seconds": 420.0,
+                "cached_sequence_exact_match": true,
+                "normalized_attributes_exact_match": true,
+                "geometry_sequence_exact_match": true
+              },
+              {
+                "trip_index": 1,
+                "trip_id": "1399776838620000381",
+                "sequence_points": 24,
+                "old_eta_seconds": 685.4567722118396,
+                "api_eta_seconds": 685.457,
+                "api_minus_old_seconds": 0.00022778816037316574,
+                "actual_seconds": 690.0,
+                "cached_sequence_exact_match": true,
+                "normalized_attributes_exact_match": true,
+                "geometry_sequence_exact_match": true
+              },
+              {
+                "trip_index": 100,
+                "trip_id": "1399778449620000476",
+                "sequence_points": 53,
+                "old_eta_seconds": 763.0022892193682,
+                "api_eta_seconds": 763.002,
+                "api_minus_old_seconds": -0.0002892193682555444,
+                "actual_seconds": 660.0,
+                "cached_sequence_exact_match": true,
+                "normalized_attributes_exact_match": true,
+                "geometry_sequence_exact_match": true
+              },
+              {
+                "trip_index": 229848,
+                "trip_id": "1404157147620000079",
+                "sequence_points": 13,
+                "old_eta_seconds": 347.37370756853204,
+                "api_eta_seconds": 347.374,
+                "api_minus_old_seconds": 0.0002924314679830786,
+                "actual_seconds": 390.0,
+                "cached_sequence_exact_match": true,
+                "normalized_attributes_exact_match": true,
+                "geometry_sequence_exact_match": true
+              }
+            ],
+            "eta_tolerance_seconds": 0.001,
+            "external_map_requests": 0
+          }
+        },
+        {
+          "name": "historical_strict_trip_index_validation",
+          "status": "pass",
+          "details": {
+            "invalid_indices_checked": 5
+          }
+        },
+        {
+          "name": "historical_uses_one_shared_model",
+          "status": "pass",
+          "details": {
+            "load_pipeline_calls": 1
+          }
+        },
+        {
+          "name": "historical_csv_and_cache_not_modified",
+          "status": "pass",
+          "details": {
+            "files_checked": 6,
+            "cache_rebuilds": 0
+          }
+        }
+      ],
+      "info": {
+        "total_trips": 229849,
+        "index_min": 0,
+        "index_max": 229848,
+        "split": "test",
+        "geometry_source": "processed_test_trajectory",
+        "note": "Hành trình GPS Porto Test đã hoàn thành, có thời lượng thực tế để đối chiếu. Bản đồ nối các điểm GPS đã xử lý; không nắn tuyến theo đường phố."
+      },
+      "replay_response": {
+        "mode": "offline_historical_route",
+        "model_name": "DeepTTE-inspired",
+        "inference_policy": "length_grouped_unpadded_v1",
+        "trip_index": 0,
+        "trip_id": "1399776768620000453",
+        "eta_seconds": 426.9,
+        "actual_seconds": 420.0,
+        "absolute_error_seconds": 6.9,
+        "absolute_percentage_error": 1.643,
+        "model_route_distance_km": 2.393496,
+        "sequence_points": 13,
+        "route_geometry": [
+          [
+            -8.614386,
+            41.148378
+          ],
+          [
+            -8.613537,
+            41.14697
+          ],
+          [
+            -8.612636,
+            41.145977
+          ],
+          [
+            -8.611071,
+            41.147056
+          ],
+          [
+            -8.610593,
+            41.14879
+          ],
+          [
+            -8.609948,
+            41.150515
+          ],
+          [
+            -8.609984,
+            41.152301
+          ],
+          [
+            -8.609726,
+            41.154065
+          ],
+          [
+            -8.609229,
+            41.155795
+          ],
+          [
+            -8.608579,
+            41.157441
+          ],
+          [
+            -8.606722,
+            41.158287
+          ],
+          [
+            -8.604939,
+            41.159052
+          ],
+          [
+            -8.604306,
+            41.160618
+          ]
+        ],
+        "tabular_features": {
+          "pickup_hour_utc": 2.0,
+          "pickup_weekday_utc": 6.0,
+          "pickup_month_utc": 5.0,
+          "is_weekend_utc": 1.0,
+          "pickup_longitude": -8.614385604858398,
+          "pickup_latitude": 41.14837646484375,
+          "dropoff_longitude": -8.6043062210083,
+          "dropoff_latitude": 41.16061782836914,
+          "straight_line_km": 1.6014400720596313,
+          "route_distance_km": 2.393496036529541
+        },
+        "warnings": [],
+        "note": "Dự đoán trên hành trình GPS Porto Test đã hoàn thành; mô hình sử dụng toàn bộ tuyến lịch sử. Thời lượng thực tế chỉ dùng đối chiếu, không đưa vào đầu vào mô hình. Bản đồ nối các điểm GPS đã xử lý, không nắn tuyến theo đường phố."
+      },
+      "comparisons": [
+        {
+          "trip_index": 0,
+          "trip_id": "1399776768620000453",
+          "sequence_points": 13,
+          "old_eta_seconds": 426.89994249679705,
+          "api_eta_seconds": 426.9,
+          "api_minus_old_seconds": 5.750320292463584e-05,
+          "actual_seconds": 420.0,
+          "cached_sequence_exact_match": true,
+          "normalized_attributes_exact_match": true,
+          "geometry_sequence_exact_match": true
+        },
+        {
+          "trip_index": 1,
+          "trip_id": "1399776838620000381",
+          "sequence_points": 24,
+          "old_eta_seconds": 685.4567722118396,
+          "api_eta_seconds": 685.457,
+          "api_minus_old_seconds": 0.00022778816037316574,
+          "actual_seconds": 690.0,
+          "cached_sequence_exact_match": true,
+          "normalized_attributes_exact_match": true,
+          "geometry_sequence_exact_match": true
+        },
+        {
+          "trip_index": 100,
+          "trip_id": "1399778449620000476",
+          "sequence_points": 53,
+          "old_eta_seconds": 763.0022892193682,
+          "api_eta_seconds": 763.002,
+          "api_minus_old_seconds": -0.0002892193682555444,
+          "actual_seconds": 660.0,
+          "cached_sequence_exact_match": true,
+          "normalized_attributes_exact_match": true,
+          "geometry_sequence_exact_match": true
+        },
+        {
+          "trip_index": 229848,
+          "trip_id": "1404157147620000079",
+          "sequence_points": 13,
+          "old_eta_seconds": 347.37370756853204,
+          "api_eta_seconds": 347.374,
+          "api_minus_old_seconds": 0.0002924314679830786,
+          "actual_seconds": 390.0,
+          "cached_sequence_exact_match": true,
+          "normalized_attributes_exact_match": true,
+          "geometry_sequence_exact_match": true
+        }
+      ]
+    },
+    "live_planned": {
+      "status": "pass",
+      "base_url": "http://127.0.0.1:8000",
+      "checks": [
+        {
+          "name": "live_health_and_swagger",
+          "status": "pass",
+          "details": {
+            "health": {
+              "status": "ok",
+              "model": "DeepTTE-inspired",
+              "inference_policy": "length_grouped_unpadded_v1",
+              "train_rows": 1079454,
+              "runtime_device": "cpu",
+              "mode": "offline_trained_planned_route_demo",
+              "supported_modes": [
+                "offline_historical_route",
+                "planned_route_experimental"
+              ],
+              "historical_loaded": true
+            },
+            "swagger_status": 200
+          }
+        },
+        {
+          "name": "live_direct_coordinate_geocode",
+          "status": "pass",
+          "details": {
+            "latitude": 41.14551,
+            "longitude": -8.61088,
+            "label": "41.145510, -8.610880"
+          }
+        },
+        {
+          "name": "live_photon_address_geocode",
+          "status": "pass",
+          "details": {
+            "latitude": 41.1454799,
+            "longitude": -8.610522,
+            "label": "Estação de São Bento, Rua do Loureiro, Porto, Portugal"
+          }
+        },
+        {
+          "name": "live_osrm_route_and_eta",
+          "status": "pass",
+          "details": {
+            "eta_seconds": 882.967,
+            "osrm_seconds": 326.1,
+            "model_route_distance_km": 3.542535,
+            "sequence_points": 19,
+            "model_speed_kmh": 14.443
+          }
+        }
+      ],
+      "request": {
+        "origin": {
+          "latitude": 41.14551,
+          "longitude": -8.61088
+        },
+        "destination": {
+          "latitude": 41.15878,
+          "longitude": -8.63048
+        },
+        "departure_at": "2026-12-03T15:16:00+00:00"
+      },
+      "response": {
+        "mode": "planned_route_experimental",
+        "model_name": "DeepTTE-inspired",
+        "inference_policy": "length_grouped_unpadded_v1",
+        "eta_seconds": 882.967,
+        "predicted_arrival_local": "2026-12-03T15:30:42.966828+00:00",
+        "osrm_seconds": 326.1,
+        "model_speed_kmh": 14.443,
+        "osrm_speed_kmh": 39.147,
+        "model_route_distance_km": 3.542535,
+        "osrm_route_distance_km": 3.5461,
+        "straight_line_km": 2.206603,
+        "sequence_points": 19,
+        "route_geometry": [
+          [
+            -8.610882,
+            41.14551
+          ],
+          [
+            -8.610841,
+            41.145784
+          ],
+          [
+            -8.610832,
+            41.14584
+          ],
+          [
+            -8.610785,
+            41.14592
+          ],
+          [
+            -8.610761,
+            41.145968
+          ],
+          [
+            -8.610725,
+            41.14601
+          ],
+          [
+            -8.610717,
+            41.146019
+          ],
+          [
+            -8.610668,
+            41.146048
+          ],
+          [
+            -8.610654,
+            41.146055
+          ],
+          [
+            -8.610549,
+            41.146114
+          ],
+          [
+            -8.610353,
+            41.146222
+          ],
+          [
+            -8.610289,
+            41.146259
+          ],
+          [
+            -8.609768,
+            41.146594
+          ],
+          [
+            -8.609672,
+            41.146653
+          ],
+          [
+            -8.609565,
+            41.146714
+          ],
+          [
+            -8.609492,
+            41.146749
+          ],
+          [
+            -8.609327,
+            41.146776
+          ],
+          [
+            -8.609086,
+            41.146801
+          ],
+          [
+            -8.609036,
+            41.146813
+          ],
+          [
+            -8.609009,
+            41.146828
+          ],
+          [
+            -8.608955,
+            41.146907
+          ],
+          [
+            -8.608728,
+            41.147292
+          ],
+          [
+            -8.60866,
+            41.147403
+          ],
+          [
+            -8.608811,
+            41.147429
+          ],
+          [
+            -8.60886,
+            41.147439
+          ],
+          [
+            -8.609316,
+            41.147534
+          ],
+          [
+            -8.609353,
+            41.147542
+          ],
+          [
+            -8.609429,
+            41.147557
+          ],
+          [
+            -8.610725,
+            41.147805
+          ],
+          [
+            -8.610774,
+            41.147814
+          ],
+          [
+            -8.610942,
+            41.147843
+          ],
+          [
+            -8.611063,
+            41.14786
+          ],
+          [
+            -8.611113,
+            41.147867
+          ],
+          [
+            -8.611286,
+            41.147888
+          ],
+          [
+            -8.611384,
+            41.147896
+          ],
+          [
+            -8.611481,
+            41.147903
+          ],
+          [
+            -8.612017,
+            41.147941
+          ],
+          [
+            -8.612081,
+            41.147946
+          ],
+          [
+            -8.612159,
+            41.147952
+          ],
+          [
+            -8.612287,
+            41.148027
+          ],
+          [
+            -8.612395,
+            41.14806
+          ],
+          [
+            -8.612966,
+            41.148202
+          ],
+          [
+            -8.613072,
+            41.148223
+          ],
+          [
+            -8.61322,
+            41.148246
+          ],
+          [
+            -8.613472,
+            41.148275
+          ],
+          [
+            -8.61381,
+            41.148309
+          ],
+          [
+            -8.614259,
+            41.148342
+          ],
+          [
+            -8.614553,
+            41.148356
+          ],
+          [
+            -8.614914,
+            41.148367
+          ],
+          [
+            -8.61519,
+            41.148369
+          ],
+          [
+            -8.615618,
+            41.148364
+          ],
+          [
+            -8.615832,
+            41.148357
+          ],
+          [
+            -8.615999,
+            41.148349
+          ],
+          [
+            -8.616277,
+            41.148332
+          ],
+          [
+            -8.616486,
+            41.148316
+          ],
+          [
+            -8.61677,
+            41.14829
+          ],
+          [
+            -8.61705,
+            41.148258
+          ],
+          [
+            -8.617523,
+            41.148198
+          ],
+          [
+            -8.618218,
+            41.148106
+          ],
+          [
+            -8.618804,
+            41.148003
+          ],
+          [
+            -8.619132,
+            41.147958
+          ],
+          [
+            -8.619472,
+            41.147917
+          ],
+          [
+            -8.619617,
+            41.147895
+          ],
+          [
+            -8.619678,
+            41.147881
+          ],
+          [
+            -8.61975,
+            41.147862
+          ],
+          [
+            -8.619818,
+            41.147835
+          ],
+          [
+            -8.619884,
+            41.147803
+          ],
+          [
+            -8.619944,
+            41.147769
+          ],
+          [
+            -8.619981,
+            41.147743
+          ],
+          [
+            -8.620037,
+            41.147698
+          ],
+          [
+            -8.620259,
+            41.147507
+          ],
+          [
+            -8.620283,
+            41.147488
+          ],
+          [
+            -8.620302,
+            41.147474
+          ],
+          [
+            -8.620316,
+            41.147466
+          ],
+          [
+            -8.620351,
+            41.147449
+          ],
+          [
+            -8.62037,
+            41.147441
+          ],
+          [
+            -8.62039,
+            41.147435
+          ],
+          [
+            -8.620419,
+            41.147428
+          ],
+          [
+            -8.620447,
+            41.147423
+          ],
+          [
+            -8.620473,
+            41.147421
+          ],
+          [
+            -8.620497,
+            41.14742
+          ],
+          [
+            -8.620529,
+            41.147421
+          ],
+          [
+            -8.620572,
+            41.147425
+          ],
+          [
+            -8.62129,
+            41.147519
+          ],
+          [
+            -8.621467,
+            41.147498
+          ],
+          [
+            -8.621848,
+            41.147563
+          ],
+          [
+            -8.622061,
+            41.147613
+          ],
+          [
+            -8.622152,
+            41.147637
+          ],
+          [
+            -8.622489,
+            41.147723
+          ],
+          [
+            -8.622549,
+            41.147739
+          ],
+          [
+            -8.622606,
+            41.147755
+          ],
+          [
+            -8.622664,
+            41.147771
+          ],
+          [
+            -8.62283,
+            41.147816
+          ],
+          [
+            -8.62287,
+            41.147826
+          ],
+          [
+            -8.623708,
+            41.148053
+          ],
+          [
+            -8.623892,
+            41.148106
+          ],
+          [
+            -8.624067,
+            41.148171
+          ],
+          [
+            -8.62417,
+            41.148211
+          ],
+          [
+            -8.624275,
+            41.148249
+          ],
+          [
+            -8.62441,
+            41.148296
+          ],
+          [
+            -8.62468,
+            41.148433
+          ],
+          [
+            -8.625104,
+            41.148588
+          ],
+          [
+            -8.625189,
+            41.148627
+          ],
+          [
+            -8.625387,
+            41.148721
+          ],
+          [
+            -8.625444,
+            41.148782
+          ],
+          [
+            -8.625498,
+            41.148836
+          ],
+          [
+            -8.625502,
+            41.148863
+          ],
+          [
+            -8.625598,
+            41.149277
+          ],
+          [
+            -8.625647,
+            41.149493
+          ],
+          [
+            -8.625787,
+            41.150109
+          ],
+          [
+            -8.625794,
+            41.150139
+          ],
+          [
+            -8.625914,
+            41.150658
+          ],
+          [
+            -8.625946,
+            41.150776
+          ],
+          [
+            -8.625949,
+            41.150797
+          ],
+          [
+            -8.625953,
+            41.150815
+          ],
+          [
+            -8.625953,
+            41.150854
+          ],
+          [
+            -8.625819,
+            41.151306
+          ],
+          [
+            -8.625812,
+            41.151387
+          ],
+          [
+            -8.625824,
+            41.151453
+          ],
+          [
+            -8.625909,
+            41.15171
+          ],
+          [
+            -8.626064,
+            41.15218
+          ],
+          [
+            -8.626114,
+            41.152314
+          ],
+          [
+            -8.626133,
+            41.152384
+          ],
+          [
+            -8.626206,
+            41.152646
+          ],
+          [
+            -8.626229,
+            41.152717
+          ],
+          [
+            -8.626248,
+            41.152777
+          ],
+          [
+            -8.626454,
+            41.153423
+          ],
+          [
+            -8.62671,
+            41.154224
+          ],
+          [
+            -8.626678,
+            41.154288
+          ],
+          [
+            -8.62669,
+            41.15433
+          ],
+          [
+            -8.626698,
+            41.154362
+          ],
+          [
+            -8.626743,
+            41.154493
+          ],
+          [
+            -8.62676,
+            41.154547
+          ],
+          [
+            -8.626824,
+            41.154586
+          ],
+          [
+            -8.626866,
+            41.154715
+          ],
+          [
+            -8.626877,
+            41.154754
+          ],
+          [
+            -8.626902,
+            41.154841
+          ],
+          [
+            -8.626952,
+            41.154977
+          ],
+          [
+            -8.626963,
+            41.154998
+          ],
+          [
+            -8.626986,
+            41.155041
+          ],
+          [
+            -8.627029,
+            41.155112
+          ],
+          [
+            -8.627085,
+            41.155182
+          ],
+          [
+            -8.627195,
+            41.155323
+          ],
+          [
+            -8.627422,
+            41.155611
+          ],
+          [
+            -8.627439,
+            41.155632
+          ],
+          [
+            -8.627464,
+            41.155665
+          ],
+          [
+            -8.627504,
+            41.155716
+          ],
+          [
+            -8.627579,
+            41.15581
+          ],
+          [
+            -8.628001,
+            41.156341
+          ],
+          [
+            -8.62844,
+            41.156894
+          ],
+          [
+            -8.628462,
+            41.156921
+          ],
+          [
+            -8.62857,
+            41.157079
+          ],
+          [
+            -8.628419,
+            41.157148
+          ],
+          [
+            -8.628286,
+            41.157235
+          ],
+          [
+            -8.628175,
+            41.157338
+          ],
+          [
+            -8.628089,
+            41.157454
+          ],
+          [
+            -8.628031,
+            41.157579
+          ],
+          [
+            -8.627988,
+            41.157726
+          ],
+          [
+            -8.627965,
+            41.157813
+          ],
+          [
+            -8.627944,
+            41.157886
+          ],
+          [
+            -8.627931,
+            41.157964
+          ],
+          [
+            -8.627928,
+            41.158043
+          ],
+          [
+            -8.627936,
+            41.158122
+          ],
+          [
+            -8.627955,
+            41.1582
+          ],
+          [
+            -8.627984,
+            41.158276
+          ],
+          [
+            -8.627998,
+            41.158306
+          ],
+          [
+            -8.628057,
+            41.1584
+          ],
+          [
+            -8.628133,
+            41.158508
+          ],
+          [
+            -8.628235,
+            41.158603
+          ],
+          [
+            -8.628354,
+            41.158687
+          ],
+          [
+            -8.628487,
+            41.158758
+          ],
+          [
+            -8.628632,
+            41.158814
+          ],
+          [
+            -8.628785,
+            41.158855
+          ],
+          [
+            -8.628951,
+            41.158877
+          ],
+          [
+            -8.629061,
+            41.158887
+          ],
+          [
+            -8.629179,
+            41.158891
+          ],
+          [
+            -8.629302,
+            41.15888
+          ],
+          [
+            -8.629405,
+            41.158866
+          ],
+          [
+            -8.629505,
+            41.158845
+          ],
+          [
+            -8.629603,
+            41.158817
+          ],
+          [
+            -8.629696,
+            41.158781
+          ],
+          [
+            -8.629861,
+            41.158692
+          ],
+          [
+            -8.629947,
+            41.158622
+          ],
+          [
+            -8.630026,
+            41.158548
+          ],
+          [
+            -8.630096,
+            41.158469
+          ],
+          [
+            -8.630159,
+            41.158387
+          ],
+          [
+            -8.630194,
+            41.158333
+          ],
+          [
+            -8.630226,
+            41.158278
+          ],
+          [
+            -8.630249,
+            41.158265
+          ],
+          [
+            -8.630274,
+            41.158255
+          ],
+          [
+            -8.6303,
+            41.158245
+          ],
+          [
+            -8.630318,
+            41.15824
+          ],
+          [
+            -8.630335,
+            41.158235
+          ],
+          [
+            -8.63036,
+            41.158232
+          ],
+          [
+            -8.630401,
+            41.158227
+          ],
+          [
+            -8.630443,
+            41.158228
+          ],
+          [
+            -8.630517,
+            41.158237
+          ],
+          [
+            -8.630556,
+            41.158244
+          ],
+          [
+            -8.630937,
+            41.158307
+          ],
+          [
+            -8.631761,
+            41.158443
+          ],
+          [
+            -8.631737,
+            41.15854
+          ],
+          [
+            -8.631686,
+            41.15872
+          ],
+          [
+            -8.631656,
+            41.158808
+          ],
+          [
+            -8.631576,
+            41.158956
+          ],
+          [
+            -8.631522,
+            41.159036
+          ],
+          [
+            -8.631385,
+            41.159175
+          ],
+          [
+            -8.631245,
+            41.15929
+          ],
+          [
+            -8.631064,
+            41.159399
+          ],
+          [
+            -8.630889,
+            41.159498
+          ],
+          [
+            -8.630593,
+            41.15935
+          ],
+          [
+            -8.630473,
+            41.159292
+          ],
+          [
+            -8.63049,
+            41.159266
+          ],
+          [
+            -8.63051,
+            41.159244
+          ],
+          [
+            -8.630321,
+            41.158998
+          ],
+          [
+            -8.630479,
+            41.158779
+          ]
+        ],
+        "tabular_features": {
+          "pickup_hour_utc": 15.0,
+          "pickup_weekday_utc": 3.0,
+          "pickup_month_utc": 12.0,
+          "is_weekend_utc": 0.0,
+          "pickup_longitude": -8.610882,
+          "pickup_latitude": 41.14551,
+          "dropoff_longitude": -8.630479,
+          "dropoff_latitude": 41.158779,
+          "straight_line_km": 2.2066032758317538,
+          "route_distance_km": 3.5425350543631273
+        },
+        "warnings": [
+          "Planned route khác GPS lịch sử; Porto Test metrics không áp dụng trực tiếp.",
+          "ETA DeepTTE và OSRM chênh lệch trên 2 lần; đây không phải sai số so với ground truth."
+        ],
+        "note": "Đây là dự đoán dựa trên tuyến đường dự kiến, không phải ETA thời gian thực đã được kiểm chứng."
+      }
+    },
+    "live_historical": {
+      "status": "pass",
+      "base_url": "http://127.0.0.1:8000",
+      "checks": [
+        {
+          "name": "live_historical_info",
+          "status": "pass",
+          "details": {
+            "total_trips": 229849,
+            "index_min": 0,
+            "index_max": 229848,
+            "split": "test",
+            "geometry_source": "processed_test_trajectory",
+            "note": "Hành trình GPS Porto Test đã hoàn thành, có thời lượng thực tế để đối chiếu. Bản đồ nối các điểm GPS đã xử lý; không nắn tuyến theo đường phố."
+          }
+        },
+        {
+          "name": "live_historical_eta",
+          "status": "pass",
+          "details": {
+            "trip_index": 0,
+            "trip_id": "1399776768620000453",
+            "eta_seconds": 426.9,
+            "actual_seconds": 420.0,
+            "absolute_error_seconds": 6.9,
+            "sequence_points": 13
+          }
+        }
+      ],
+      "info": {
+        "total_trips": 229849,
+        "index_min": 0,
+        "index_max": 229848,
+        "split": "test",
+        "geometry_source": "processed_test_trajectory",
+        "note": "Hành trình GPS Porto Test đã hoàn thành, có thời lượng thực tế để đối chiếu. Bản đồ nối các điểm GPS đã xử lý; không nắn tuyến theo đường phố."
+      },
+      "response": {
+        "mode": "offline_historical_route",
+        "model_name": "DeepTTE-inspired",
+        "inference_policy": "length_grouped_unpadded_v1",
+        "trip_index": 0,
+        "trip_id": "1399776768620000453",
+        "eta_seconds": 426.9,
+        "actual_seconds": 420.0,
+        "absolute_error_seconds": 6.9,
+        "absolute_percentage_error": 1.643,
+        "model_route_distance_km": 2.393496,
+        "sequence_points": 13,
+        "route_geometry": [
+          [
+            -8.614386,
+            41.148378
+          ],
+          [
+            -8.613537,
+            41.14697
+          ],
+          [
+            -8.612636,
+            41.145977
+          ],
+          [
+            -8.611071,
+            41.147056
+          ],
+          [
+            -8.610593,
+            41.14879
+          ],
+          [
+            -8.609948,
+            41.150515
+          ],
+          [
+            -8.609984,
+            41.152301
+          ],
+          [
+            -8.609726,
+            41.154065
+          ],
+          [
+            -8.609229,
+            41.155795
+          ],
+          [
+            -8.608579,
+            41.157441
+          ],
+          [
+            -8.606722,
+            41.158287
+          ],
+          [
+            -8.604939,
+            41.159052
+          ],
+          [
+            -8.604306,
+            41.160618
+          ]
+        ],
+        "tabular_features": {
+          "pickup_hour_utc": 2.0,
+          "pickup_weekday_utc": 6.0,
+          "pickup_month_utc": 5.0,
+          "is_weekend_utc": 1.0,
+          "pickup_longitude": -8.614385604858398,
+          "pickup_latitude": 41.14837646484375,
+          "dropoff_longitude": -8.6043062210083,
+          "dropoff_latitude": 41.16061782836914,
+          "straight_line_km": 1.6014400720596313,
+          "route_distance_km": 2.393496036529541
+        },
+        "warnings": [],
+        "note": "Dự đoán trên hành trình GPS Porto Test đã hoàn thành; mô hình sử dụng toàn bộ tuyến lịch sử. Thời lượng thực tế chỉ dùng đối chiếu, không đưa vào đầu vào mô hình. Bản đồ nối các điểm GPS đã xử lý, không nắn tuyến theo đường phố."
+      }
+    },
+    "ui_replay": {
+      "scope": "ui_replay_of_real_api_responses",
+      "status": "pass",
+      "checks": [
+        {
+          "name": "supplied_api_replay_inputs",
+          "status": "pass",
+          "details": {
+            "departure_at": "2026-12-03T15:27:00+00:00",
+            "origin_label": "Điểm đi Porto",
+            "destination_label": "Điểm đến Porto",
+            "planned_eta_seconds": 882.867
+          }
+        },
+        {
+          "name": "planned_initial_without_api_calls",
+          "status": "pass",
+          "details": {
+            "initial_api_calls": 0,
+            "main_page": "planned_route_only",
+            "supported_region": "Porto"
+          }
+        },
+        {
+          "name": "planned_response_rendering_and_warnings",
+          "status": "pass",
+          "details": {
+            "metrics": {
+              "ETA DeepTTE": "14 phút 43 giây",
+              "Chiều dài tuyến": "3.54 km"
+            },
+            "route_maps": 1,
+            "technical_diagnostics_visible": false
+          }
+        },
+        {
+          "name": "result_persists_without_requests",
+          "status": "pass",
+          "details": {
+            "additional_api_calls": 0
+          }
+        },
+        {
+          "name": "lost_connection_clears_stale_results",
+          "status": "pass",
+          "details": {
+            "simulated_failures": 1,
+            "stale_metrics_after_failure": 0
+          }
+        },
+        {
+          "name": "connection_recovery_restores_results",
+          "status": "pass",
+          "details": {
+            "metrics": {
+              "ETA DeepTTE": "14 phút 43 giây",
+              "Chiều dài tuyến": "3.54 km"
+            },
+            "route_maps": 1,
+            "technical_diagnostics_visible": false
+          }
+        },
+        {
+          "name": "external_requests_blocked",
+          "status": "pass",
+          "details": {
+            "unexpected_session_requests": 0,
+            "live_http_requests": 0
+          }
+        }
+      ],
+      "details": {
+        "transport": "intercepted requests replay; no live backend HTTP",
+        "browser_visual_inspection": false,
+        "replayed_calls": [
+          {
+            "method": "GET",
+            "path": "/api/v1/geocode",
+            "outcome": "replayed"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/geocode",
+            "outcome": "replayed"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/eta/planned",
+            "outcome": "replayed",
+            "request_json": {
+              "origin": {
+                "latitude": 41.14551,
+                "longitude": -8.610882
+              },
+              "destination": {
+                "latitude": 41.158781,
+                "longitude": -8.630477
+              },
+              "departure_at": "2026-12-03T15:27:00+00:00"
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/geocode",
+            "outcome": "replayed"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/geocode",
+            "outcome": "replayed"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/eta/planned",
+            "outcome": "simulated_connection_error",
+            "request_json": {
+              "origin": {
+                "latitude": 41.14551,
+                "longitude": -8.610882
+              },
+              "destination": {
+                "latitude": 41.158781,
+                "longitude": -8.630477
+              },
+              "departure_at": "2026-12-03T15:27:00+00:00"
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/geocode",
+            "outcome": "replayed"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/geocode",
+            "outcome": "replayed"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/eta/planned",
+            "outcome": "replayed",
+            "request_json": {
+              "origin": {
+                "latitude": 41.14551,
+                "longitude": -8.610882
+              },
+              "destination": {
+                "latitude": 41.158781,
+                "longitude": -8.630477
+              },
+              "departure_at": "2026-12-03T15:27:00+00:00"
+            }
+          }
+        ],
+        "replayed_call_count": 9
+      }
+    },
+    "artifact_integrity": {
+      "status": "pass",
+      "changed_files": [],
+      "files_checked": 29,
+      "inventory": {
+        "models/porto/deeptte/full/model.pth": {
+          "size_bytes": 252507,
+          "mtime_ns": 1795469971919678000,
+          "sha256": "8d1d7ed944f17787aa9298538722caf31963080a933d92bb7836773d07edd02d"
+        },
+        "models/porto/deeptte/full/scaler.joblib": {
+          "size_bytes": 823,
+          "mtime_ns": 1795469971926677700,
+          "sha256": "22787c0d255826e5706b61117c375c3fe91bb1963e523d1931fe0ca3480dd501"
+        },
+        "models/porto/deeptte/full/metadata.json": {
+          "size_bytes": 713,
+          "mtime_ns": 1795469971928677900,
+          "sha256": "216583294163d5710c018afb78f2acb7a843e8949c186777d854a9ad9d24b1ca"
+        },
+        "results/porto/final_test/length_grouped_unpadded_v1/test_summary.json": {
+          "size_bytes": 38992,
+          "mtime_ns": 1796401333952249200,
+          "sha256": "8ac4c8b49477ff5c84a692ab89abb03a42c5fee5d9f089bbf869a48697c80586"
+        },
+        "results/porto/final_test/length_grouped_unpadded_v1/test_comparison.csv": {
+          "size_bytes": 1406,
+          "mtime_ns": 1796401331251152200,
+          "sha256": "a65433e47c0b113e447c4fea24fbb5a21593d6bc551b9c178e1a9e8408954b26"
+        },
+        "results/porto/demo/inference_policy_freeze.json": {
+          "size_bytes": 2693,
+          "mtime_ns": 1796392867616821000,
+          "sha256": "391a9b9f0c435f7eaa02edc97b02c3908310408af3dd285758885acc70bd91cf"
+        },
+        "results/porto/demo/planned_route_snapshot.json": {
+          "size_bytes": 15043,
+          "mtime_ns": 1796311624876685100,
+          "sha256": "37efc67085cc2486122941abfbfc36bd7f5b1753fa579f1215b698d097739b0e"
+        },
+        "results/porto/demo/audit/train_reference.json": {
+          "size_bytes": 4635,
+          "mtime_ns": 1796311790728879900,
+          "sha256": "9ddffd09c95d695381924f4dfc655e5950e5a4b654181507bf967f3e38aa5f69"
+        },
+        "src/api/main.py": {
+          "size_bytes": 25452,
+          "mtime_ns": 1796392242456978500,
+          "sha256": "5e66925d9cbf13cac7c1ebccc035be34bbf53963f40f957dc028218031ea449d"
+        },
+        "src/api/historical.py": {
+          "size_bytes": 11631,
+          "mtime_ns": 1796363640926946000,
+          "sha256": "2aebeb4b73a1651c19c9d40aeffee5a84c886d7c0a69b626b4b54beeda6f2590"
+        },
+        "src/demo/app.py": {
+          "size_bytes": 21653,
+          "mtime_ns": 1796311526714989600,
+          "sha256": "5a682c29453d549a4615d19058576488148108ef73dcd85162e9d01bb60c153f"
+        },
+        "src/demo/app_api.py": {
+          "size_bytes": 9218,
+          "mtime_ns": 1796404532472258000,
+          "sha256": "632cd638f83315afa69d63f06c46e243b5f0c1ea151be2f886043089abb4d217"
+        },
+        "src/demo/settings.py": {
+          "size_bytes": 4856,
+          "mtime_ns": 1796402448801115200,
+          "sha256": "b3373616c5b1d7798b94dda5e65fd93979f402d674d4c80e1132e2a0d7736e6e"
+        },
+        "src/demo/verify_api.py": {
+          "size_bytes": 28153,
+          "mtime_ns": 1796390491661877100,
+          "sha256": "37296f0efef19d86eb6f07b7d42d7f99736eccc1f7dc74e7e57a7607a34402fb"
+        },
+        "src/demo/verify_ui.py": {
+          "size_bytes": 12384,
+          "mtime_ns": 1796404532966016100,
+          "sha256": "7a50e341ee6fa3d597242f98b359d82ad2cb59ddf46d10d29ab2339aceb06066"
+        },
+        "src/demo/evidence.py": {
+          "size_bytes": 13381,
+          "mtime_ns": 1796405284032882900,
+          "sha256": "0d1256d9dc564d9de97ace48a26e74b0fba60c4ff7dae57ff546eaa211f301b2"
+        },
+        "src/porto/08_train_lstm.py": {
+          "size_bytes": 19763,
+          "mtime_ns": 1795316124682632300,
+          "sha256": "8c09dee5555cf9b1f172ff2ddaba8e7d4be0c3b845b5c4539de9e198248814d3"
+        },
+        "src/porto/10_train_deeptte.py": {
+          "size_bytes": 25807,
+          "mtime_ns": 1795404047524054100,
+          "sha256": "fddd7a29572a9f34e7221f3bee399a2ecd0e4cf8a5442e09d7b0e1255c32eba6"
+        },
+        "src/porto/inference.py": {
+          "size_bytes": 5453,
+          "mtime_ns": 1796392197762221100,
+          "sha256": "8a5ab16b9a54ce76a574d0884ebb4f7fb02fd152b6e19dbc4550e55cc4d79862"
+        },
+        "scripts/accept_demo.py": {
+          "size_bytes": 9753,
+          "mtime_ns": 1796405284338959800,
+          "sha256": "ba588726f063fb0ba8454b7f0fe3f999b40f8c85bde74785dc08fe1700b4a0c6"
+        },
+        "scripts/check_demo.py": {
+          "size_bytes": 14836,
+          "mtime_ns": 1796392242778526600,
+          "sha256": "b9ef10bbcb38d37d413851ef0367a400cc9c3f103904da8bfad15ec8c091146b"
+        },
+        "scripts/demo.py": {
+          "size_bytes": 22804,
+          "mtime_ns": 1796364977061602200,
+          "sha256": "50878757333729f8afe480bc349906d5a3a82e10e54b6d0044703bf338829b69"
+        },
+        "requirements-demo.txt": {
+          "size_bytes": 491,
+          "mtime_ns": 1796364429027677700,
+          "sha256": "6fd6035f50bdaf7085c496c6bca01f8cb5f3b0dce2f12837da9fc5bc492bae3d"
+        },
+        "data/porto/processed/test.csv": {
+          "size_bytes": 226357061,
+          "mtime_ns": 1795276413670146200
+        },
+        "data/porto/processed/lstm_cache/test_metadata.json": {
+          "size_bytes": 491,
+          "mtime_ns": 1795771398951999800
+        },
+        "data/porto/processed/lstm_cache/test_offsets.npy": {
+          "size_bytes": 1838928,
+          "mtime_ns": 1795771398949995500
+        },
+        "data/porto/processed/lstm_cache/test_sequence.bin": {
+          "size_bytes": 106667872,
+          "mtime_ns": 1795771398917500600
+        },
+        "data/porto/processed/lstm_cache/test_features.bin": {
+          "size_bytes": 9193960,
+          "mtime_ns": 1795771398918969800
+        },
+        "data/porto/processed/lstm_cache/test_targets.bin": {
+          "size_bytes": 919396,
+          "mtime_ns": 1795771398918969800
+        }
+      },
+      "note": "SHA256 for code/model/evidence; size and mtime for the large Test CSV/cache."
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "critical_invalid_rows": 0,
+  "split_time_check": {
+    "passed": true,
+    "train_to_val_gap_after_last_trip_seconds": 28177,
+    "val_to_test_gap_after_last_trip_seconds": 27089
+  },
+  "feature_contract": {
+    "tabular_features": [
+      "pickup_hour_utc",
+      "pickup_weekday_utc",
+      "pickup_month_utc",
+      "is_weekend_utc",
+      "pickup_longitude",
+      "pickup_latitude",
+      "dropoff_longitude",
+      "dropoff_latitude",
+      "straight_line_km"
+    ],
+    "offline_known_route_features": [
+      "route_distance_km",
+      "trajectory_json"
+    ],
+    "training_labels_only": [
+      "duration_seconds",
+      "elapsed_seconds_json"
+    ]
+  },
+  "splits": {
+    "train": {
+      "counters": {
+        "rows": 1079454,
+        "valid_rows": 1079454,
+        "very_fast_local_segment": 106
+      },
+      "earliest_start": 1372636853,
+      "latest_start": 1395121301,
+      "latest_end": 1395121966
+    },
+    "val": {
+      "counters": {
+        "rows": 229784,
+        "valid_rows": 229784,
+        "very_fast_local_segment": 21
+      },
+      "earliest_start": 1395150143,
+      "latest_start": 1399747959,
+      "latest_end": 1399749677
+    },
+    "test": {
+      "counters": {
+        "rows": 229849,
+        "valid_rows": 229849,
+        "very_fast_local_segment": 10
+      },
+      "earliest_start": 1399776766,
+      "latest_start": 1404172626,
+      "latest_end": 1404172787
+    }
+  }
+}

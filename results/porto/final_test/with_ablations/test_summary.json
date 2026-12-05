@@ -1,0 +1,83 @@
+{
+  "dataset": "Porto Taxi Trajectory",
+  "experiment": "offline_known_route",
+  "train_rows": 1079454,
+  "validation_rows": 229784,
+  "test_rows": 229849,
+  "used_test_for_training": false,
+  "include_ablations": true,
+  "models": [
+    {
+      "Model": "Random Forest",
+      "Train rows": 1079454,
+      "MAE_seconds": 161.17471909003734,
+      "RMSE_seconds": 329.0676471683328,
+      "MAPE_percent": 22.871709654627274,
+      "RMSLE": 0.2881465460714718
+    },
+    {
+      "Model": "ANN",
+      "Train rows": 1079454,
+      "MAE_seconds": 161.51233322454303,
+      "RMSE_seconds": 351.83458229479464,
+      "MAPE_percent": 20.86937108049961,
+      "RMSLE": 0.2906534922722799
+    },
+    {
+      "Model": "LSTM",
+      "Train rows": 1079454,
+      "MAE_seconds": 134.94870447350053,
+      "RMSE_seconds": 285.8521956645023,
+      "MAPE_percent": 17.552623469691675,
+      "RMSLE": 0.2532008762925983
+    },
+    {
+      "Model": "Geo-Conv + LSTM",
+      "Train rows": 1079454,
+      "MAE_seconds": 130.16818206817018,
+      "RMSE_seconds": 259.39565248227416,
+      "MAPE_percent": 17.281026797947245,
+      "RMSLE": 0.24456118781719818
+    },
+    {
+      "Model": "DeepTTE-inspired",
+      "Train rows": 1079454,
+      "MAE_seconds": 123.82759886266231,
+      "RMSE_seconds": 244.95640841412103,
+      "MAPE_percent": 16.955394008811332,
+      "RMSLE": 0.23543818061035265
+    },
+    {
+      "Model": "Ablation base",
+      "Train rows": 1079454,
+      "MAE_seconds": 128.17377202345614,
+      "RMSE_seconds": 255.6577152770309,
+      "MAPE_percent": 17.136870028658787,
+      "RMSLE": 0.24153180769251703
+    },
+    {
+      "Model": "Ablation attention_only",
+      "Train rows": 1079454,
+      "MAE_seconds": 127.27784956017082,
+      "RMSE_seconds": 256.7731170352414,
+      "MAPE_percent": 17.040316039943683,
+      "RMSLE": 0.2398562606794895
+    },
+    {
+      "Model": "Ablation local_only",
+      "Train rows": 1079454,
+      "MAE_seconds": 123.95676904836665,
+      "RMSE_seconds": 243.60179375696865,
+      "MAPE_percent": 16.993617828349812,
+      "RMSLE": 0.23508752886472656
+    },
+    {
+      "Model": "Ablation full",
+      "Train rows": 1079454,
+      "MAE_seconds": 123.82759886266231,
+      "RMSE_seconds": 244.95640841412103,
+      "MAPE_percent": 16.955394008811332,
+      "RMSLE": 0.23543818061035265
+    }
+  ]
+}

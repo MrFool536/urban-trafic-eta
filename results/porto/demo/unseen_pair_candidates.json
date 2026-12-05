@@ -1,0 +1,20 @@
+[
+  {
+    "query": "Rua do Campo Alegre 1191, Porto, Portugal",
+    "status": 200,
+    "result": {
+      "latitude": 41.1528901,
+      "longitude": -8.6428421,
+      "label": "Jardim Botânico do Porto, Rua do Campo Alegre, Porto, Portugal"
+    }
+  },
+  {
+    "query": "Alameda Basílio Teles 51, Porto, Portugal",
+    "status": 200,
+    "result": {
+      "latitude": 41.1479791,
+      "longitude": -8.6326383,
+      "label": "Museu do Carro Eléctrico, Alameda Basílio Teles, Porto, Portugal"
+    }
+  }
+]
