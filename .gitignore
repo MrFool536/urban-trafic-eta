@@ -1,23 +1,79 @@
-# Python virtual environment
+# Python environments
 .venv/
+venv/
+env/
+ENV/
 
-# Python cache and bytecode
+# Python bytecode and tool caches
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
 
-# Local environment variables
+# Local datasets and generated caches
+/data/
+
+# Saved model weights and serialized estimators
+*.joblib
+*.pth
+*.pt
+*.pkl
+*.pickle
+*.ckpt
+*.onnx
+*.safetensors
+*.h5
+*.hdf5
+
+# Local environment values; sanitized examples may be versioned
 .env
 .env.*
 !.env.example
+!.env.template
 
-# Python tooling
-.pytest_cache/
+# Per-trip predictions; keep aggregate CSV/JSON reports and figures
+/results/**/test_predictions.csv
+/results/**/validation_predictions.csv
+/results/porto/demo/canonical_validation_predictions.csv
+/results/porto/demo/validation_inference_audit_trips.csv
+
+# Runtime process records and logs
+/results/porto/demo/runtime/
+*.log
+*.pid
+
+# Local handover bundles, extracted copies, and build output
+/dist/
+/build/
+*.egg-info/
+.eggs/
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+
+# Original source archives required by frozen-policy provenance checks
+!/results/porto/demo/source_names_20261205/original_sources.zip
+!/results/porto/demo/source_names_no_prefix_20261205/previous_sources.zip
+
+# Notebook checkpoints, editor swap files, and OS metadata
 .ipynb_checkpoints/
-
-# Editor and OS files
-.vscode/
+*.swp
+*.swo
+*~
+*.tmp
+*.temp
 .DS_Store
 Thumbs.db
+Desktop.ini
 
-# Don't upload dataset CSV
-data/**/*.csv
+.gitignore
+report/
