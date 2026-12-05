@@ -1,0 +1,30 @@
+{
+  "stage": "full",
+  "variant": "full",
+  "attention": true,
+  "local": true,
+  "train_rows": 1079454,
+  "val_rows": 229784,
+  "seed": 42,
+  "batch_size": 256,
+  "epochs": 35,
+  "patience": 6,
+  "learning_rate": 0.001,
+  "local_window": 5,
+  "local_weight": 0.1,
+  "selection_metric": "val_global_log_mse",
+  "data_signature": {
+    "train": {
+      "bytes": 1032550412,
+      "mtime_ns": 1795276413387440500
+    },
+    "val": {
+      "bytes": 224717486,
+      "mtime_ns": 1795276413388594700
+    }
+  },
+  "best_epoch": 26,
+  "best_val_global_log_mse": 0.05432315638141455,
+  "completed_epochs": 32,
+  "test_used": false
+}

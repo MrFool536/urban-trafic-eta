@@ -1,0 +1,36 @@
+{
+  "run_name": "smoke_50k",
+  "train_rows": 50000,
+  "validation_rows": 20000,
+  "train_limit": 50000,
+  "val_limit": 20000,
+  "features": [
+    "pickup_hour_utc",
+    "pickup_weekday_utc",
+    "pickup_month_utc",
+    "is_weekend_utc",
+    "pickup_longitude",
+    "pickup_latitude",
+    "dropoff_longitude",
+    "dropoff_latitude",
+    "straight_line_km",
+    "route_distance_km"
+  ],
+  "sequence_features": [
+    "x_km",
+    "y_km",
+    "dx_km",
+    "dy_km"
+  ],
+  "batch_size": 256,
+  "hidden_size": 64,
+  "conv_channels": 64,
+  "learning_rate": 0.001,
+  "seed": 42,
+  "experiment": "offline_known_route",
+  "best_epoch": 6,
+  "best_val_log_mse": 0.0947136625289917,
+  "epochs_completed": 6,
+  "target": "duration_seconds",
+  "target_transform": "log1p"
+}

@@ -1,0 +1,34 @@
+{
+  "experiment": "offline_known_route",
+  "run": "full",
+  "features": [
+    "pickup_hour_utc",
+    "pickup_weekday_utc",
+    "pickup_month_utc",
+    "is_weekend_utc",
+    "pickup_longitude",
+    "pickup_latitude",
+    "dropoff_longitude",
+    "dropoff_latitude",
+    "straight_line_km",
+    "route_distance_km"
+  ],
+  "sequence_features": [
+    "x_km",
+    "y_km",
+    "dx_km",
+    "dy_km"
+  ],
+  "target": "duration_seconds",
+  "target_transform": "log1p",
+  "train_rows": 1079454,
+  "val_rows": 229784,
+  "best_epoch": 26,
+  "best_val_log_mse": 0.061594432244181145,
+  "device": "cpu",
+  "lstm_hidden_size": 64,
+  "lstm_layers": 1,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "seed": 42
+}

@@ -1,0 +1,30 @@
+{
+  "run_name": "smoke_30k",
+  "train_rows": 30000,
+  "val_rows": 10000,
+  "features": [
+    "pickup_hour_utc",
+    "pickup_weekday_utc",
+    "pickup_month_utc",
+    "is_weekend_utc",
+    "pickup_longitude",
+    "pickup_latitude",
+    "dropoff_longitude",
+    "dropoff_latitude",
+    "straight_line_km",
+    "route_distance_km"
+  ],
+  "hidden_size": 64,
+  "local_window": 5,
+  "local_weight": 0.1,
+  "local_speed_limit_kmh": 180.0,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "seed": 42,
+  "experiment": "offline_known_route",
+  "best_epoch": 4,
+  "best_val_combined_loss": 0.1289847105026245,
+  "target": "duration_seconds",
+  "target_transform": "log1p",
+  "test_used": false
+}
