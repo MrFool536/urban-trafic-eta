@@ -1,0 +1,30 @@
+{
+    "model": "Feed Forward Neural Network",
+    "features": [
+        "pickup_latitude",
+        "pickup_longitude",
+        "dropoff_latitude",
+        "dropoff_longitude",
+        "passenger_count",
+        "vendor_id",
+        "pickup_hour",
+        "pickup_weekday",
+        "pickup_month",
+        "is_weekend",
+        "haversine_km",
+        "latitude_diff",
+        "longitude_diff"
+    ],
+    "target": "trip_duration",
+    "target_transform": "log1p",
+    "architecture": [
+        13,
+        128,
+        64,
+        1
+    ],
+    "train_samples": 100000,
+    "best_epoch": 38,
+    "best_val_loss": 0.22114317560038352,
+    "seed": 42
+}
