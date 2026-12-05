@@ -1,0 +1,279 @@
+{
+  "purpose": "User-requested removal of numeric filename prefixes; calculation unchanged",
+  "renamed_files": {
+    "src/analysis/01 build figures.py": "src/analysis/build figures.py",
+    "src/analysis/02 plot inference audit.py": "src/analysis/plot inference audit.py",
+    "src/analysis/03 plot canonical test.py": "src/analysis/plot canonical test.py",
+    "src/nyc/01 read data.py": "src/nyc/read data.py",
+    "src/nyc/02 eda.py": "src/nyc/eda.py",
+    "src/nyc/03 preprocess.py": "src/nyc/preprocess.py",
+    "src/nyc/04 check processed.py": "src/nyc/check processed.py",
+    "src/nyc/05 train random forest.py": "src/nyc/train random forest.py",
+    "src/nyc/06 load model.py": "src/nyc/load model.py",
+    "src/nyc/07 train ann.py": "src/nyc/train ann.py",
+    "src/nyc/08 compare models.py": "src/nyc/compare models.py",
+    "src/nyc/09 check outliers.py": "src/nyc/check outliers.py",
+    "src/nyc/10 inspect outliers.py": "src/nyc/inspect outliers.py",
+    "src/nyc/11 filter outliers.py": "src/nyc/filter outliers.py",
+    "src/nyc/12 analyze errors.py": "src/nyc/analyze errors.py",
+    "src/nyc/13 evaluate test.py": "src/nyc/evaluate test.py",
+    "src/porto/01 inspect.py": "src/porto/inspect.py",
+    "src/porto/02 preprocess.py": "src/porto/preprocess.py",
+    "src/porto/03 eda.py": "src/porto/eda.py",
+    "src/porto/04 validate.py": "src/porto/validate.py",
+    "src/porto/05 deduplicate.py": "src/porto/deduplicate.py",
+    "src/porto/06 inspect speed.py": "src/porto/inspect speed.py",
+    "src/porto/07 train baselines.py": "src/porto/train baselines.py",
+    "src/porto/08 train lstm.py": "src/porto/train lstm.py",
+    "src/porto/09 train geoconv.py": "src/porto/train geoconv.py",
+    "src/porto/10 train deeptte.py": "src/porto/train deeptte.py",
+    "src/porto/11 ablation.py": "src/porto/ablation.py",
+    "src/porto/12 evaluate test.py": "src/porto/evaluate test.py"
+  },
+  "basename_mapping": {
+    "01_build_figures.py": "build figures.py",
+    "02_plot_inference_audit.py": "plot inference audit.py",
+    "03_plot_canonical_test.py": "plot canonical test.py",
+    "01_read_data.py": "read data.py",
+    "02_eda.py": "eda.py",
+    "03_preprocess.py": "preprocess.py",
+    "04_check_processed.py": "check processed.py",
+    "05_train_random_forest.py": "train random forest.py",
+    "06_load_model.py": "load model.py",
+    "07_train_ann.py": "train ann.py",
+    "08_compare_models.py": "compare models.py",
+    "09_check_outliers.py": "check outliers.py",
+    "10_inspect_outliers.py": "inspect outliers.py",
+    "11_filter_outliers.py": "filter outliers.py",
+    "12_analyze_errors.py": "analyze errors.py",
+    "13_evaluate_test.py": "evaluate test.py",
+    "01_inspect.py": "inspect.py",
+    "02_preprocess.py": "preprocess.py",
+    "03_eda.py": "eda.py",
+    "04_validate.py": "validate.py",
+    "05_deduplicate.py": "deduplicate.py",
+    "06_inspect_speed.py": "inspect speed.py",
+    "07_train_baselines.py": "train baselines.py",
+    "08_train_lstm.py": "train lstm.py",
+    "09_train_geoconv.py": "train geoconv.py",
+    "10_train_deeptte.py": "train deeptte.py",
+    "11_ablation.py": "ablation.py",
+    "12_evaluate_test.py": "evaluate test.py"
+  },
+  "archive": "results/porto/demo/source_names_20261205/original_sources.zip",
+  "archive_sha256": "0e29630c5831c98b185d790c436d60c0fda76ce185984937f9ff0725b4a23445",
+  "presentation_sources": {
+    "scripts/audit_inference.py": {
+      "new_path": "scripts/audit_inference.py",
+      "original_sha256": "10f007af61b5ce55039a57e8828648aacb94fe6fe96e3d01eda971fcf16878ca",
+      "current_sha256": "888f9f6dc28b9ca83915a540e6f52dec319775b55e0034afc36ef9a22a9c997d",
+      "normalized_ast_sha256": "35c8f03449ac734580a5827b1b3b91a0465890358a231cf0602585d286eabccf"
+    },
+    "src/analysis/01_build_figures.py": {
+      "new_path": "src/analysis/build figures.py",
+      "original_sha256": "4ae6b96c478265ad19eb41cd7dbc36307736dc89a532a6d8412cd3ffe243006c",
+      "current_sha256": "4ae6b96c478265ad19eb41cd7dbc36307736dc89a532a6d8412cd3ffe243006c",
+      "normalized_ast_sha256": "c3412cb217cb753a063f6e4a0b032a6581c4d1fcd82b1642d3c3e7d9387162c2"
+    },
+    "src/analysis/02_plot_inference_audit.py": {
+      "new_path": "src/analysis/plot inference audit.py",
+      "original_sha256": "312e124e1926d4a68712c203ca55e84925700859c9f27a80a50a6e9ee93865c7",
+      "current_sha256": "312e124e1926d4a68712c203ca55e84925700859c9f27a80a50a6e9ee93865c7",
+      "normalized_ast_sha256": "c556b7d5ecec848f5292c434b1f81595f8da26011d06931ff1f1b7eecc093dbc"
+    },
+    "src/analysis/03_plot_canonical_test.py": {
+      "new_path": "src/analysis/plot canonical test.py",
+      "original_sha256": "1699d0f312fecb0ca4c1a9d3c7833edfd119030eb01d1baaa27bbf58dea021da",
+      "current_sha256": "1699d0f312fecb0ca4c1a9d3c7833edfd119030eb01d1baaa27bbf58dea021da",
+      "normalized_ast_sha256": "42c091774d6606092b8c9eb473d4679545be87067d1980651db21c9e18ad2d3d"
+    },
+    "src/api/historical.py": {
+      "new_path": "src/api/historical.py",
+      "original_sha256": "2aebeb4b73a1651c19c9d40aeffee5a84c886d7c0a69b626b4b54beeda6f2590",
+      "current_sha256": "6940cb5a6a89dfd1f7f5bc66481808a2a1d7597eccf9a722ba0a7bf573c7c11b",
+      "normalized_ast_sha256": "639ca483002e30a7d0f315781a4b0a89cf9d8d6dc268e4117bd240a30721f611"
+    },
+    "src/api/main.py": {
+      "new_path": "src/api/main.py",
+      "original_sha256": "5e66925d9cbf13cac7c1ebccc035be34bbf53963f40f957dc028218031ea449d",
+      "current_sha256": "0e5111ab95afd5b6cc414667ce9d3113255b1599b221e375b363e21eca7faa76",
+      "normalized_ast_sha256": "39609a820ccdb1fa18a5f39b9396cf73d872f7a7d0304bcf385124900283ab3b"
+    },
+    "src/demo/app.py": {
+      "new_path": "src/demo/app.py",
+      "original_sha256": "5a682c29453d549a4615d19058576488148108ef73dcd85162e9d01bb60c153f",
+      "current_sha256": "12b799ccd131b3a5931f4cdcd064c997bf1366e13bead88665e583bbef0f89e5",
+      "normalized_ast_sha256": "ecd408cebaa805f968d99001499343d6e57cb8906a1b8b74856147c3bcaa4fe7"
+    },
+    "src/demo/audit_planned_route.py": {
+      "new_path": "src/demo/audit_planned_route.py",
+      "original_sha256": "0c813209597662c8d8400c90dddce49a3de6b0b44db7c33ed97260a69003f0e9",
+      "current_sha256": "06c94a96a4ecb56d93e7c85c911d1bc0bcef118c2e325fc1e6302064aef6d384",
+      "normalized_ast_sha256": "da37e8bbe88db6c9688f1bbd072a4892e2c176574d2646c247e6c550deb333d9"
+    },
+    "src/demo/settings.py": {
+      "new_path": "src/demo/settings.py",
+      "original_sha256": "b3373616c5b1d7798b94dda5e65fd93979f402d674d4c80e1132e2a0d7736e6e",
+      "current_sha256": "371691807303220d7398a2ea03be1f19ebecd8a4ba4843e8d6125de571b374ec",
+      "normalized_ast_sha256": "1f53d85eb627b283116183b74b8802711dec58a57e13460a9686ded86ae83a46"
+    },
+    "src/demo/verify_api.py": {
+      "new_path": "src/demo/verify_api.py",
+      "original_sha256": "37296f0efef19d86eb6f07b7d42d7f99736eccc1f7dc74e7e57a7607a34402fb",
+      "current_sha256": "981c300bfd14f779465ee3615249a5b02f418c0ce2372779520f22f95451a530",
+      "normalized_ast_sha256": "06c7c34be352cbc7fbb8d8a20b41902edb0ec5cc3fda41c0beb17dfd7eb6c336"
+    },
+    "src/nyc/01_read_data.py": {
+      "new_path": "src/nyc/read data.py",
+      "original_sha256": "91f843ab7b39e2bc97ebcb092c50e11c458ad53e066097b0703d786426e7f960",
+      "current_sha256": "91f843ab7b39e2bc97ebcb092c50e11c458ad53e066097b0703d786426e7f960",
+      "normalized_ast_sha256": "1d3c27cc366c3295aafc7c00071cdd41e77a34d920a5013bdd4d16645e1c8841"
+    },
+    "src/nyc/02_eda.py": {
+      "new_path": "src/nyc/eda.py",
+      "original_sha256": "9184e2c9d79a51d4a6c75105b40d09fe584df8c09904511757de6fb982eee03a",
+      "current_sha256": "ffa2380980f9bfb39e94eee21384f315f8c63a695c48ab552b56f406f4c3e503",
+      "normalized_ast_sha256": "503e9f87cf4b635c067f3d3b08f174c6164f01f89fc67911948d629c9780a514"
+    },
+    "src/nyc/03_preprocess.py": {
+      "new_path": "src/nyc/preprocess.py",
+      "original_sha256": "c9f969bcc218ff3fd5b0f57e48a5a68f20b284d58015dd33e3aa5fb6923ab698",
+      "current_sha256": "c9f969bcc218ff3fd5b0f57e48a5a68f20b284d58015dd33e3aa5fb6923ab698",
+      "normalized_ast_sha256": "50710ea89f0d0814d54a96726832eae96cd6ee5fd6ebb0a71486288a9d171336"
+    },
+    "src/nyc/04_check_processed.py": {
+      "new_path": "src/nyc/check processed.py",
+      "original_sha256": "50b78726b0a8ca08777065231f18a14edb60438c2b2e5e8bb901d8c6925bdfab",
+      "current_sha256": "216ed1553e6161fa069759698fa88ffccebd4f018caa76a19b6ef32468f846dc",
+      "normalized_ast_sha256": "6b900bd7b90efae4962bc67a028c7abb2b4940d632313b463934cf8d161cbef8"
+    },
+    "src/nyc/05_train_random_forest.py": {
+      "new_path": "src/nyc/train random forest.py",
+      "original_sha256": "b4258a62380af3f837dd9f368d0566149e5856cd64bf893cc64b80896796209a",
+      "current_sha256": "b4ee02c464a3e0ba177df84c5ae094d7f221336fd97c1523ed8484f946c2dcba",
+      "normalized_ast_sha256": "14f13ad8145d79aad2a931bf471804c339c6b806e171ff1710936c445dcc038c"
+    },
+    "src/nyc/06_load_model.py": {
+      "new_path": "src/nyc/load model.py",
+      "original_sha256": "913eb06fbb3407d5da9ae45af9f096250307286a8ab5a15146e2e414416ffd88",
+      "current_sha256": "913eb06fbb3407d5da9ae45af9f096250307286a8ab5a15146e2e414416ffd88",
+      "normalized_ast_sha256": "d349e84f61143f6a56c978f00946e534aecd7d4b346de958954af1ef182fc818"
+    },
+    "src/nyc/07_train_ann.py": {
+      "new_path": "src/nyc/train ann.py",
+      "original_sha256": "88a8387069666060650bc3e5144e3c55a4b137f13d76847c3eeffb2d16219891",
+      "current_sha256": "aee5a91a293550a6da02ced7c18402b5c64e8b4dbb72006146e881ca5a9a7fd7",
+      "normalized_ast_sha256": "03b81e93b450c8311f60c238ffdb9dbef21cc431e39cbdd663ad33723c5026ea"
+    },
+    "src/nyc/08_compare_models.py": {
+      "new_path": "src/nyc/compare models.py",
+      "original_sha256": "c7153a9524f3251353ba3d754ecbad76b32a8119931e6cbda0c31ae73c1258b7",
+      "current_sha256": "714e0b278235fee02afd4bef6cea248550f1a63020cf88e98471db6ab7c55430",
+      "normalized_ast_sha256": "42aa9e9bf185e640c6bf45094bbc52c13cde3b3b9768990d2198d8ce1a35b485"
+    },
+    "src/nyc/09_check_outliers.py": {
+      "new_path": "src/nyc/check outliers.py",
+      "original_sha256": "3e9c62bcebcaac1a0ebc45c2386f2333d47d5ab80c603d4a08f9a65c32f46a5f",
+      "current_sha256": "57f007319c345bcdf48c0d1b05139d2f3745e429ef23c1748f0197d32fd2592e",
+      "normalized_ast_sha256": "579261c5a39aca602397a1519b1179311c797f179ce249288b0e0a894920aae6"
+    },
+    "src/nyc/10_inspect_outliers.py": {
+      "new_path": "src/nyc/inspect outliers.py",
+      "original_sha256": "acc6272b3620eb3ae75ed66b1c1b684b31540c8da2aa400f5757a4109fe03749",
+      "current_sha256": "d762160f2415825ee95a7ee79c175129710640657b5a7479647b2d7afce8b019",
+      "normalized_ast_sha256": "db703c0fc308caed5d0337779ec0df694651daee3e39da4abf9487f2e602a7ba"
+    },
+    "src/nyc/11_filter_outliers.py": {
+      "new_path": "src/nyc/filter outliers.py",
+      "original_sha256": "aa2600521e2a13ffc6320a48b4c1e47fdac9ff3735504916644da87c0c85c853",
+      "current_sha256": "fddca0f0962b24ac2ebb128710a5a35b474763dceacbede981472e8d473e2eda",
+      "normalized_ast_sha256": "37cbb8cbde0328466b8d08bdf6be67995ba71863a48e2eacdb578be081a21328"
+    },
+    "src/nyc/12_analyze_errors.py": {
+      "new_path": "src/nyc/analyze errors.py",
+      "original_sha256": "6c5ff839ba8dc7f7aef2b3d7a6b91acd9e91f5dfc12fe805b2cb278874b9a5f3",
+      "current_sha256": "0f98c0d24ce5a2728d57a97d195e9055997ac14ffefd1690bcf0cdd4d7c76b40",
+      "normalized_ast_sha256": "d1750e30266c598d459bc6ef1b7c36e0fc28db089acf78ce859dc8cfe416d100"
+    },
+    "src/nyc/13_evaluate_test.py": {
+      "new_path": "src/nyc/evaluate test.py",
+      "original_sha256": "0c39c9877ed17719897ee8d0ea8a47e9f956ae56d6991cb22a3915fd74a6ee91",
+      "current_sha256": "955cd8d672c8fa35334a17a7dc2c6bafbc956b614053fbf0079ba0e588bc703f",
+      "normalized_ast_sha256": "eb3085a5a1a8d82483e680a921aa441cf6a87893a33eb292bc0cdd86a7bc7913"
+    },
+    "src/porto/01_inspect.py": {
+      "new_path": "src/porto/inspect.py",
+      "original_sha256": "6dd109079ebf6080141d8ab6f41460ceb0a68e7593646f24b03009b8c8b333c5",
+      "current_sha256": "8fedf2b8abbf96a16fb99248eaf754d2734fafffbc99234b3d9688f60781ba61",
+      "normalized_ast_sha256": "06ec022d5bfaa2cd787600f6f4da12f423646cb1d27faa0eb912fce4e4eba668"
+    },
+    "src/porto/02_preprocess.py": {
+      "new_path": "src/porto/preprocess.py",
+      "original_sha256": "b021b19bbbe5d9a0dbd47d7babf20d951c36cbd312f5484ff2485f80fd313620",
+      "current_sha256": "4cfb61b8eb1f77d2dccf581796dd11c6ee50969822557e154f17621a4fe5d7a3",
+      "normalized_ast_sha256": "55891649006306eb68173bdd53e3c61877aa44d2c8eb11f7a47315c5b59eff5d"
+    },
+    "src/porto/03_eda.py": {
+      "new_path": "src/porto/eda.py",
+      "original_sha256": "28b7a6e2624e0f1f367dcc48ad6cf62ad176dc5f58f37240cfac65a1e8ba56b8",
+      "current_sha256": "383116bed27b8739c24944145b9ba0d525c126e860ffe10cc61613880fffb5b7",
+      "normalized_ast_sha256": "81976dd9963fac1c8e421f62c5d9d82c426e213f32609e1825b3015a12c2c01d"
+    },
+    "src/porto/04_validate.py": {
+      "new_path": "src/porto/validate.py",
+      "original_sha256": "cdd4f0f009ae46dc5f80e23e9e2cefcf2eba1a0ed61eaa870aaee53491dd3ad7",
+      "current_sha256": "306e83685f9cf55bd37584abd268a3bb3b08db9fa513dcd0358813ea59ce210f",
+      "normalized_ast_sha256": "d5710618054ed2ed69c134745460fdeaca9022da9e2443d2984c48f6f6ba180f"
+    },
+    "src/porto/05_deduplicate.py": {
+      "new_path": "src/porto/deduplicate.py",
+      "original_sha256": "af4b09343e1faf5a2cb8c4a2779adf3103dd6faa0a62ad062da71c1b9701867a",
+      "current_sha256": "18df16b47fc9e1060bbbfb7e60d8262e35d3e38dcb798f1460b5061e1fdf39c4",
+      "normalized_ast_sha256": "3b44ac4f31580058406a0193caec1447473b7e46c4f189f641e0660e6bbdde00"
+    },
+    "src/porto/06_inspect_speed.py": {
+      "new_path": "src/porto/inspect speed.py",
+      "original_sha256": "f90e46acee65e8db959f489818ceab9bc53daa0860ed5675b57a7e09338499d8",
+      "current_sha256": "600aea7681f2d3019b1398c23f534e0a5eb87d1ad268b3ca9f0296d390d1c989",
+      "normalized_ast_sha256": "1a43a123154a19896ea53e3cd068448c5224e2b739365b86ae74b5da24fae3f9"
+    },
+    "src/porto/07_train_baselines.py": {
+      "new_path": "src/porto/train baselines.py",
+      "original_sha256": "487024a86f32874f5c490d437580c4e2e7a19f50c42dc9697f20d205455e929a",
+      "current_sha256": "b736f9e226951441712c8fd2d9213d3454019fc9fd2ca0fb6a17f837e90855f9",
+      "normalized_ast_sha256": "c959f757aa164bae25717161ac87d79cd3bf5f683b7f79c8de071086c61d0e92"
+    },
+    "src/porto/08_train_lstm.py": {
+      "new_path": "src/porto/train lstm.py",
+      "original_sha256": "8c09dee5555cf9b1f172ff2ddaba8e7d4be0c3b845b5c4539de9e198248814d3",
+      "current_sha256": "5146cc8c82e31fc98faa117abea09077aee4ae0b8351530c2ef1f0cf2b0340bd",
+      "normalized_ast_sha256": "9db9ecf7cb238eb4c0aff1150bd43660fbc94ec6a31b6ca38d53a3eb490280ee"
+    },
+    "src/porto/09_train_geoconv.py": {
+      "new_path": "src/porto/train geoconv.py",
+      "original_sha256": "16f9b686a846f0fed170dc18240250d1cf88f0f0340ba1c8f1e06349de6645b9",
+      "current_sha256": "f5a39e25f04e571f4f9d5fbd3f9aeafea27e5812dcf35d8b2ca09973e64d4668",
+      "normalized_ast_sha256": "6e37932fff421a1f76a418a45cfe1150fb1fa55c1416e729f7c7254c1f592b85"
+    },
+    "src/porto/10_train_deeptte.py": {
+      "new_path": "src/porto/train deeptte.py",
+      "original_sha256": "fddd7a29572a9f34e7221f3bee399a2ecd0e4cf8a5442e09d7b0e1255c32eba6",
+      "current_sha256": "33f909b59c76502d0e420402fde4a9a00fec3034a33fcfe9e0be55a1e8abe421",
+      "normalized_ast_sha256": "3ff52500f466b7ea3a221f4bcdc6da80a0a29bf6d91ca46adf8a8b1b072ebceb"
+    },
+    "src/porto/11_ablation.py": {
+      "new_path": "src/porto/ablation.py",
+      "original_sha256": "f0bf01489baf2389d4f3d398048e1baa7e1266e8155c1470c5e058439dc30029",
+      "current_sha256": "58e8138431f847d52f3900bd1d180e53d02689db1981856768cd8587ccf0d97c",
+      "normalized_ast_sha256": "ae4f5391744a43cccff4251982806a0e150c7f8fe1b9db7fc2935b9c71d9cdbb"
+    },
+    "src/porto/12_evaluate_test.py": {
+      "new_path": "src/porto/evaluate test.py",
+      "original_sha256": "b6b459efa0959eed52369ed5d5eb530dca0a18d6f62606d0dbb37ec1216b1bc6",
+      "current_sha256": "0ee6298423da07c4ce84dc9bf012ed864596c4b85724912cfda5efa1ab9ae2cd",
+      "normalized_ast_sha256": "ac45a9a972b76f8b6c032c6efcd83f2973c3dd987c7cdc37b619c17b01f950af"
+    }
+  },
+  "previous_migration": "results/porto/demo/source_names_20261205/migration.json",
+  "training_or_full_test_run": false
+}

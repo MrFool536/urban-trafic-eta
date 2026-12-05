@@ -1,0 +1,29 @@
+{
+  "experiment": "offline_known_route",
+  "train_available": 1079454,
+  "train_used": 1079454,
+  "validation_rows": 229784,
+  "train_limit": null,
+  "features": [
+    "pickup_hour_utc",
+    "pickup_weekday_utc",
+    "pickup_month_utc",
+    "is_weekend_utc",
+    "pickup_longitude",
+    "pickup_latitude",
+    "dropoff_longitude",
+    "dropoff_latitude",
+    "straight_line_km",
+    "route_distance_km"
+  ],
+  "target": "duration_seconds",
+  "seed": 42,
+  "rf_trees": 80,
+  "rf_max_depth": 16,
+  "ann_batch_size": 1024,
+  "ann_epochs_requested": 40,
+  "ann_patience": 6,
+  "ann_learning_rate": 0.001,
+  "ann_best_epoch": 38,
+  "test_used": false
+}

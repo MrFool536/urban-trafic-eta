@@ -1,0 +1,74 @@
+{
+  "total_rows": 1539087,
+  "splits": {
+    "train": {
+      "rows": 1079454,
+      "min_start_timestamp": 1372636853,
+      "max_start_timestamp": 1395121301,
+      "missing_cells": {},
+      "invalid_duration": 0,
+      "invalid_distance": 0,
+      "route_shorter_than_straight_line": 0,
+      "avg_speed_over_120_kmh": 12,
+      "avg_speed_under_1_kmh": 250,
+      "sampled_invalid_trajectories": 0,
+      "sampled_endpoint_mismatches": 0,
+      "sampled_rows_checked": 81000,
+      "mean_duration_seconds": 723.4354868294527,
+      "mean_route_distance_km": 5.308738760058138
+    },
+    "val": {
+      "rows": 229784,
+      "min_start_timestamp": 1395150143,
+      "max_start_timestamp": 1399747959,
+      "missing_cells": {},
+      "invalid_duration": 0,
+      "invalid_distance": 0,
+      "route_shorter_than_straight_line": 0,
+      "avg_speed_over_120_kmh": 2,
+      "avg_speed_under_1_kmh": 54,
+      "sampled_invalid_trajectories": 0,
+      "sampled_endpoint_mismatches": 0,
+      "sampled_rows_checked": 18000,
+      "mean_duration_seconds": 723.2763377780873,
+      "mean_route_distance_km": 5.456986619208864
+    },
+    "test": {
+      "rows": 229849,
+      "min_start_timestamp": 1399776766,
+      "max_start_timestamp": 1404172626,
+      "missing_cells": {},
+      "invalid_duration": 0,
+      "invalid_distance": 0,
+      "route_shorter_than_straight_line": 0,
+      "avg_speed_over_120_kmh": 4,
+      "avg_speed_under_1_kmh": 69,
+      "sampled_invalid_trajectories": 0,
+      "sampled_endpoint_mismatches": 0,
+      "sampled_rows_checked": 18000,
+      "mean_duration_seconds": 727.5804332409539,
+      "mean_route_distance_km": 5.500791697713188
+    }
+  },
+  "split_checks": {
+    "chronological_order_valid": true,
+    "train_to_val_gap_seconds": 28842,
+    "val_to_test_gap_seconds": 28807
+  },
+  "plot_sample_rows": 117000,
+  "sample_correlations": {
+    "resampled_gps_count_vs_duration_pearson": 0.6347795607333687,
+    "route_distance_vs_duration_pearson": 0.6348377482789849
+  },
+  "preprocess_configuration": {
+    "sample_fraction": 1.0,
+    "random_seed": 42,
+    "gps_interval_seconds": 15,
+    "resample_step_meters": 200,
+    "max_resampled_points": 256,
+    "train_split_cutoff_timestamp": 1395135737.9,
+    "val_split_cutoff_timestamp": 1399762360.4,
+    "split_gap_seconds": 14400,
+    "elapsed_time_labels": "interpolated_from_original_gps_15s"
+  }
+}

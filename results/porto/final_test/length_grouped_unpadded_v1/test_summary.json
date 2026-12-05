@@ -1,0 +1,1170 @@
+{
+  "generated_at_utc": "2026-12-04T16:19:21.826767+00:00",
+  "status": "pass",
+  "dataset": "Porto Taxi Trajectory",
+  "experiment": "offline_known_route",
+  "policy": "length_grouped_unpadded_v1",
+  "train_rows": 1079454,
+  "validation_rows": 229784,
+  "expected_test_rows": 229849,
+  "used_test_for_training": false,
+  "used_test_for_selection": false,
+  "weights_retrained": false,
+  "include_ablations": true,
+  "pre_departure_accuracy_verified": false,
+  "predeclared_models": [
+    "Random Forest",
+    "ANN",
+    "LSTM",
+    "Geo-Conv + LSTM",
+    "DeepTTE-inspired",
+    "Ablation base",
+    "Ablation attention_only",
+    "Ablation local_only",
+    "Ablation full"
+  ],
+  "models": [
+    {
+      "Model": "Random Forest",
+      "Train rows": 1079454,
+      "inference_policy": "saved_random_forest_predict_unchanged",
+      "elapsed_seconds": 1.4574626000012358,
+      "MAE_seconds": 161.17471909003734,
+      "RMSE_seconds": 329.0676471683328,
+      "MAPE_percent": 22.871709654627274,
+      "RMSLE": 0.2881465460714718
+    },
+    {
+      "Model": "ANN",
+      "Train rows": 1079454,
+      "inference_policy": "saved_tabular_ann_unchanged",
+      "elapsed_seconds": 0.08790179999959946,
+      "MAE_seconds": 161.51233323625632,
+      "RMSE_seconds": 351.83458241777663,
+      "MAPE_percent": 20.869371078293934,
+      "RMSLE": 0.29065349228110837
+    },
+    {
+      "Model": "LSTM",
+      "Train rows": 1079454,
+      "inference_policy": "length_grouped_unpadded_v1",
+      "elapsed_seconds": 10.499984300000506,
+      "MAE_seconds": 134.9487083499464,
+      "RMSE_seconds": 285.8521982489154,
+      "MAPE_percent": 17.552623672871352,
+      "RMSLE": 0.2532008827605929
+    },
+    {
+      "Model": "Geo-Conv + LSTM",
+      "Train rows": 1079454,
+      "inference_policy": "length_grouped_unpadded_v1",
+      "elapsed_seconds": 18.4324828000008,
+      "MAE_seconds": 133.8962170602188,
+      "RMSE_seconds": 264.40078996088005,
+      "MAPE_percent": 17.48398428376008,
+      "RMSLE": 0.2502708072708084
+    },
+    {
+      "Model": "DeepTTE-inspired",
+      "Train rows": 1079454,
+      "inference_policy": "length_grouped_unpadded_v1",
+      "elapsed_seconds": 25.748460700000578,
+      "MAE_seconds": 123.86907720564952,
+      "RMSE_seconds": 244.87825612975618,
+      "MAPE_percent": 16.97785024558882,
+      "RMSLE": 0.2353013668458708
+    },
+    {
+      "Model": "Ablation base",
+      "Train rows": 1079454,
+      "inference_policy": "length_grouped_unpadded_v1",
+      "elapsed_seconds": 18.420389999999315,
+      "MAE_seconds": 133.93233964843546,
+      "RMSE_seconds": 264.40933248328867,
+      "MAPE_percent": 17.400866558117784,
+      "RMSLE": 0.2518799706098485
+    },
+    {
+      "Model": "Ablation attention_only",
+      "Train rows": 1079454,
+      "inference_policy": "length_grouped_unpadded_v1",
+      "elapsed_seconds": 19.414122100000895,
+      "MAE_seconds": 127.34706052751561,
+      "RMSE_seconds": 256.9489708173872,
+      "MAPE_percent": 16.99821062726409,
+      "RMSLE": 0.24011607533697543
+    },
+    {
+      "Model": "Ablation local_only",
+      "Train rows": 1079454,
+      "inference_policy": "length_grouped_unpadded_v1",
+      "elapsed_seconds": 20.080040900000313,
+      "MAE_seconds": 128.12857245886258,
+      "RMSE_seconds": 252.55069919392994,
+      "MAPE_percent": 16.918089017076944,
+      "RMSLE": 0.24336703234728307
+    },
+    {
+      "Model": "Ablation full",
+      "Train rows": 1079454,
+      "inference_policy": "length_grouped_unpadded_v1",
+      "elapsed_seconds": 25.77281849999963,
+      "MAE_seconds": 123.86907720564952,
+      "RMSE_seconds": 244.87825612975618,
+      "MAPE_percent": 16.97785024558882,
+      "RMSLE": 0.2353013668458708
+    }
+  ],
+  "test_data_read": true,
+  "scaler_compatibility_opt_in": true,
+  "scaler_compatibility_resolutions": [
+    {
+      "model": "Ablation local_only",
+      "original_artifact": "models\\porto\\ablations\\full\\local_only\\scaler.joblib",
+      "original_sha256": "2b8503023f7baa79189ef8773bb10522e3fd0c2cde03107d3805a3bcb1b9041c",
+      "warnings": [
+        {
+          "category": "InconsistentVersionWarning",
+          "message": "Trying to unpickle estimator StandardScaler from version 1.9.0 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+          "estimator": "StandardScaler",
+          "saved_version": "1.9.0",
+          "runtime_version": "1.9.1"
+        }
+      ],
+      "normalization_state": {
+        "mean_": {
+          "dtype": "float64",
+          "shape": [
+            10
+          ],
+          "exact_equal": true
+        },
+        "scale_": {
+          "dtype": "float64",
+          "shape": [
+            10
+          ],
+          "exact_equal": true
+        },
+        "var_": {
+          "dtype": "float64",
+          "shape": [
+            10
+          ],
+          "exact_equal": true
+        },
+        "n_samples_seen_": {
+          "dtype": "float64",
+          "shape": [],
+          "exact_equal": true
+        },
+        "n_features_in_": {
+          "dtype": "int64",
+          "shape": [],
+          "exact_equal": true
+        },
+        "with_mean": {
+          "value": true,
+          "exact_equal": true
+        },
+        "with_std": {
+          "value": true,
+          "exact_equal": true
+        },
+        "copy": {
+          "value": true,
+          "exact_equal": true
+        },
+        "feature_names_in_": {
+          "present": false,
+          "exact_equal": true
+        }
+      },
+      "resolution": "use_warning_free_frozen_reference_scaler_for_identical_manual_float32_normalization",
+      "replacement_source": "models\\porto\\deeptte\\full\\scaler.joblib",
+      "replacement_sha256": "22787c0d255826e5706b61117c375c3fe91bb1963e523d1931fe0ca3480dd501",
+      "fit_or_resave_performed": false,
+      "decision_before_test_access": true
+    },
+    {
+      "model": "Ablation full",
+      "original_artifact": "models\\porto\\ablations\\full\\full\\scaler.joblib",
+      "original_sha256": "2b8503023f7baa79189ef8773bb10522e3fd0c2cde03107d3805a3bcb1b9041c",
+      "warnings": [
+        {
+          "category": "InconsistentVersionWarning",
+          "message": "Trying to unpickle estimator StandardScaler from version 1.9.0 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+          "estimator": "StandardScaler",
+          "saved_version": "1.9.0",
+          "runtime_version": "1.9.1"
+        }
+      ],
+      "normalization_state": {
+        "mean_": {
+          "dtype": "float64",
+          "shape": [
+            10
+          ],
+          "exact_equal": true
+        },
+        "scale_": {
+          "dtype": "float64",
+          "shape": [
+            10
+          ],
+          "exact_equal": true
+        },
+        "var_": {
+          "dtype": "float64",
+          "shape": [
+            10
+          ],
+          "exact_equal": true
+        },
+        "n_samples_seen_": {
+          "dtype": "float64",
+          "shape": [],
+          "exact_equal": true
+        },
+        "n_features_in_": {
+          "dtype": "int64",
+          "shape": [],
+          "exact_equal": true
+        },
+        "with_mean": {
+          "value": true,
+          "exact_equal": true
+        },
+        "with_std": {
+          "value": true,
+          "exact_equal": true
+        },
+        "copy": {
+          "value": true,
+          "exact_equal": true
+        },
+        "feature_names_in_": {
+          "present": false,
+          "exact_equal": true
+        }
+      },
+      "resolution": "use_warning_free_frozen_reference_scaler_for_identical_manual_float32_normalization",
+      "replacement_source": "models\\porto\\deeptte\\full\\scaler.joblib",
+      "replacement_sha256": "22787c0d255826e5706b61117c375c3fe91bb1963e523d1931fe0ca3480dd501",
+      "fit_or_resave_performed": false,
+      "decision_before_test_access": true
+    }
+  ],
+  "runtime": {
+    "python": "3.12.9",
+    "torch_cpu_threads": 1,
+    "sequence_batch_size": 128,
+    "device": "cpu",
+    "packages": {
+      "torch": "2.15.0+cpu",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0"
+    }
+  },
+  "freeze": {
+    "path": "results\\porto\\demo\\inference_policy_freeze.json",
+    "sha256": "391a9b9f0c435f7eaa02edc97b02c3908310408af3dd285758885acc70bd91cf",
+    "policy": "length_grouped_unpadded_v1",
+    "validation_audit": "results\\porto\\demo\\validation_inference_audit.json",
+    "validation_audit_sha256": "99360934d0484e429ee93f9b359bad55c0a788eddd306fcb7a3c79b3a6d181cf",
+    "canonical_validation": {
+      "Model": "DeepTTE-inspired",
+      "rows": 229784,
+      "scope": "full_validation",
+      "MAE_seconds": 123.12242889200884,
+      "RMSE_seconds": 243.0168648546963,
+      "MAPE_percent": 17.24456447799922,
+      "RMSLE": 0.23301170874000854
+    },
+    "frozen_sources": {
+      "models/porto/deeptte/full/model.pth": {
+        "bytes": 252507,
+        "sha256": "8d1d7ed944f17787aa9298538722caf31963080a933d92bb7836773d07edd02d"
+      },
+      "models/porto/deeptte/full/scaler.joblib": {
+        "bytes": 823,
+        "sha256": "22787c0d255826e5706b61117c375c3fe91bb1963e523d1931fe0ca3480dd501"
+      },
+      "models/porto/deeptte/full/metadata.json": {
+        "bytes": 713,
+        "sha256": "216583294163d5710c018afb78f2acb7a843e8949c186777d854a9ad9d24b1ca"
+      },
+      "src/porto/02_preprocess.py": {
+        "bytes": 10902,
+        "sha256": "b021b19bbbe5d9a0dbd47d7babf20d951c36cbd312f5484ff2485f80fd313620"
+      },
+      "src/porto/08_train_lstm.py": {
+        "bytes": 19763,
+        "sha256": "8c09dee5555cf9b1f172ff2ddaba8e7d4be0c3b845b5c4539de9e198248814d3"
+      },
+      "src/porto/10_train_deeptte.py": {
+        "bytes": 25807,
+        "sha256": "fddd7a29572a9f34e7221f3bee399a2ecd0e4cf8a5442e09d7b0e1255c32eba6"
+      },
+      "src/porto/inference.py": {
+        "bytes": 5453,
+        "sha256": "8a5ab16b9a54ce76a574d0884ebb4f7fb02fd152b6e19dbc4550e55cc4d79862"
+      },
+      "src/api/main.py": {
+        "bytes": 25452,
+        "sha256": "5e66925d9cbf13cac7c1ebccc035be34bbf53963f40f957dc028218031ea449d"
+      },
+      "scripts/audit_inference.py": {
+        "bytes": 25517,
+        "sha256": "10f007af61b5ce55039a57e8828648aacb94fe6fe96e3d01eda971fcf16878ca"
+      }
+    }
+  },
+  "fingerprints_before": {
+    "models\\porto\\random_forest.joblib": {
+      "bytes": 49830625,
+      "sha256": "6255c285e917aab99575e04b15fcec2cdcbaa5e33d1760a8d46d9e4057d35a05"
+    },
+    "models\\porto\\ann_model.pth": {
+      "bytes": 41749,
+      "sha256": "24a09c44029c8dc858811541adc89dd4bb0883229e7b8cca9edf8fb21a9c0362"
+    },
+    "models\\porto\\ann_scaler.joblib": {
+      "bytes": 823,
+      "sha256": "cf2efe5cc4691c4049c95e633081f983c1c3ff492f51ecf181b20d88e3bb6c55"
+    },
+    "models\\porto\\ann_metadata.json": {
+      "bytes": 509,
+      "sha256": "894e355da5f8fc78821ca80485f2fc35be7e4d213280abfe46ed23ea942cb60e"
+    },
+    "models\\porto\\lstm\\full\\model.pth": {
+      "bytes": 101829,
+      "sha256": "328aded023ecb4664a472fe50a8b836a5e828a4625d56c215a870e3dabd5146e"
+    },
+    "models\\porto\\lstm\\full\\scaler.joblib": {
+      "bytes": 823,
+      "sha256": "22787c0d255826e5706b61117c375c3fe91bb1963e523d1931fe0ca3480dd501"
+    },
+    "models\\porto\\lstm\\full\\metadata.json": {
+      "bytes": 730,
+      "sha256": "b38c7c9dc2d274893ee02924f4e74dbe8f8293971074d0c442bee200f1e07f21"
+    },
+    "models\\porto\\geoconv_lstm\\full\\model.pth": {
+      "bytes": 190969,
+      "sha256": "4e2da75da5b362a795757be346f7765d044e80b5d51d2ce986dc0c2f4910abaf"
+    },
+    "models\\porto\\geoconv_lstm\\full\\scaler.joblib": {
+      "bytes": 823,
+      "sha256": "22787c0d255826e5706b61117c375c3fe91bb1963e523d1931fe0ca3480dd501"
+    },
+    "models\\porto\\geoconv_lstm\\full\\metadata.json": {
+      "bytes": 792,
+      "sha256": "5c9acbdf7e7b90a5591f57883b3ba3d0efaf0806801657e95898769570e123b7"
+    },
+    "models\\porto\\deeptte\\full\\model.pth": {
+      "bytes": 252507,
+      "sha256": "8d1d7ed944f17787aa9298538722caf31963080a933d92bb7836773d07edd02d"
+    },
+    "models\\porto\\deeptte\\full\\scaler.joblib": {
+      "bytes": 823,
+      "sha256": "22787c0d255826e5706b61117c375c3fe91bb1963e523d1931fe0ca3480dd501"
+    },
+    "models\\porto\\deeptte\\full\\metadata.json": {
+      "bytes": 713,
+      "sha256": "216583294163d5710c018afb78f2acb7a843e8949c186777d854a9ad9d24b1ca"
+    },
+    "models\\porto\\ablations\\full\\base\\model.pth": {
+      "bytes": 252507,
+      "sha256": "b8ed300350f78baa8c3aac800563bdd7792445fda9a07a7aa11346e774edd10c"
+    },
+    "models\\porto\\ablations\\full\\base\\scaler.joblib": {
+      "bytes": 823,
+      "sha256": "22787c0d255826e5706b61117c375c3fe91bb1963e523d1931fe0ca3480dd501"
+    },
+    "models\\porto\\ablations\\full\\base\\metadata.json": {
+      "bytes": 655,
+      "sha256": "99fb2889260a1b0fe68018fcdf8683bf693aae598ffc125c4b8ddf501fd961b8"
+    },
+    "models\\porto\\ablations\\full\\attention_only\\model.pth": {
+      "bytes": 252507,
+      "sha256": "3938a51cd28e13eeeabaa2c79500664fa756ab89c0f498229cae006f3b8d79a7"
+    },
+    "models\\porto\\ablations\\full\\attention_only\\scaler.joblib": {
+      "bytes": 823,
+      "sha256": "22787c0d255826e5706b61117c375c3fe91bb1963e523d1931fe0ca3480dd501"
+    },
+    "models\\porto\\ablations\\full\\attention_only\\metadata.json": {
+      "bytes": 664,
+      "sha256": "88a327a9f964fe8e273553dae3d36fe20ffc7ee721e63c2e1bd6671e5aa9f079"
+    },
+    "models\\porto\\ablations\\full\\local_only\\model.pth": {
+      "bytes": 252507,
+      "sha256": "53086e0fbbc5bf0ad1941bc6234b3d0c597c7d3822ff5f482791f86a5ee88246"
+    },
+    "models\\porto\\ablations\\full\\local_only\\scaler.joblib": {
+      "bytes": 823,
+      "sha256": "2b8503023f7baa79189ef8773bb10522e3fd0c2cde03107d3805a3bcb1b9041c"
+    },
+    "models\\porto\\ablations\\full\\local_only\\metadata.json": {
+      "bytes": 660,
+      "sha256": "2539a19d51e6aff69f5c4be55505848d1de4fd6208f7f290b5418176376c3569"
+    },
+    "models\\porto\\ablations\\full\\full\\model.pth": {
+      "bytes": 252507,
+      "sha256": "8d1d7ed944f17787aa9298538722caf31963080a933d92bb7836773d07edd02d"
+    },
+    "models\\porto\\ablations\\full\\full\\scaler.joblib": {
+      "bytes": 823,
+      "sha256": "2b8503023f7baa79189ef8773bb10522e3fd0c2cde03107d3805a3bcb1b9041c"
+    },
+    "models\\porto\\ablations\\full\\full\\metadata.json": {
+      "bytes": 653,
+      "sha256": "7b29d7917f298cc8a142259384def9fc514d0e61ba9b8efc076023102eafae38"
+    },
+    "src\\porto\\07_train_baselines.py": {
+      "bytes": 11840,
+      "sha256": "487024a86f32874f5c490d437580c4e2e7a19f50c42dc9697f20d205455e929a"
+    },
+    "src\\porto\\08_train_lstm.py": {
+      "bytes": 19763,
+      "sha256": "8c09dee5555cf9b1f172ff2ddaba8e7d4be0c3b845b5c4539de9e198248814d3"
+    },
+    "src\\porto\\09_train_geoconv.py": {
+      "bytes": 12158,
+      "sha256": "16f9b686a846f0fed170dc18240250d1cf88f0f0340ba1c8f1e06349de6645b9"
+    },
+    "src\\porto\\10_train_deeptte.py": {
+      "bytes": 25807,
+      "sha256": "fddd7a29572a9f34e7221f3bee399a2ecd0e4cf8a5442e09d7b0e1255c32eba6"
+    },
+    "src\\porto\\11_ablation.py": {
+      "bytes": 16650,
+      "sha256": "f0bf01489baf2389d4f3d398048e1baa7e1266e8155c1470c5e058439dc30029"
+    },
+    "src\\porto\\12_evaluate_test.py": {
+      "bytes": 20648,
+      "sha256": "b6b459efa0959eed52369ed5d5eb530dca0a18d6f62606d0dbb37ec1216b1bc6"
+    },
+    "src\\porto\\inference.py": {
+      "bytes": 5453,
+      "sha256": "8a5ab16b9a54ce76a574d0884ebb4f7fb02fd152b6e19dbc4550e55cc4d79862"
+    },
+    "scripts\\evaluate_final_test.py": {
+      "bytes": 34914,
+      "sha256": "a945487eae1a9bab7865844f2f402b345c6b0815ce9a61ff87b2071eb9576a1a"
+    },
+    "src\\demo\\app.py": {
+      "bytes": 21653,
+      "sha256": "5a682c29453d549a4615d19058576488148108ef73dcd85162e9d01bb60c153f"
+    },
+    "results\\porto\\baselines\\run_config.json": {
+      "bytes": 675,
+      "sha256": "beada0a378568c771a9994f756ab829286a0d2b6d5e2fc365f8f69873e3af90e"
+    },
+    "results\\porto\\demo\\inference_policy_freeze.json": {
+      "bytes": 2693,
+      "sha256": "391a9b9f0c435f7eaa02edc97b02c3908310408af3dd285758885acc70bd91cf"
+    },
+    "results\\porto\\demo\\validation_inference_audit.json": {
+      "bytes": 141948,
+      "sha256": "99360934d0484e429ee93f9b359bad55c0a788eddd306fcb7a3c79b3a6d181cf"
+    },
+    "src\\porto\\02_preprocess.py": {
+      "bytes": 10902,
+      "sha256": "b021b19bbbe5d9a0dbd47d7babf20d951c36cbd312f5484ff2485f80fd313620"
+    },
+    "src\\api\\main.py": {
+      "bytes": 25452,
+      "sha256": "5e66925d9cbf13cac7c1ebccc035be34bbf53963f40f957dc028218031ea449d"
+    },
+    "scripts\\audit_inference.py": {
+      "bytes": 25517,
+      "sha256": "10f007af61b5ce55039a57e8828648aacb94fe6fe96e3d01eda971fcf16878ca"
+    }
+  },
+  "sklearn_preflight": "all_artifacts_compatible_or_explicitly_parameter_identical_reference_resolved",
+  "preflight_completed_at_utc": "2026-12-04T16:19:28.072440+00:00",
+  "protected_files_before": {
+    "data\\porto\\processed\\test.csv": {
+      "bytes": 226357061,
+      "mtime_ns": 1795276413670146200
+    },
+    "data\\porto\\processed\\lstm_cache\\test_metadata.json": {
+      "bytes": 491,
+      "mtime_ns": 1795771398951999800
+    },
+    "data\\porto\\processed\\lstm_cache\\test_offsets.npy": {
+      "bytes": 1838928,
+      "mtime_ns": 1795771398949995500
+    },
+    "data\\porto\\processed\\lstm_cache\\test_sequence.bin": {
+      "bytes": 106667872,
+      "mtime_ns": 1795771398917500600
+    },
+    "data\\porto\\processed\\lstm_cache\\test_features.bin": {
+      "bytes": 9193960,
+      "mtime_ns": 1795771398918969800
+    },
+    "data\\porto\\processed\\lstm_cache\\test_targets.bin": {
+      "bytes": 919396,
+      "mtime_ns": 1795771398918969800
+    },
+    "results\\porto\\final_test\\with_ablations\\final_test_report.md": {
+      "bytes": 2358,
+      "mtime_ns": 1795771839425897700
+    },
+    "results\\porto\\final_test\\with_ablations\\test_comparison.csv": {
+      "bytes": 955,
+      "mtime_ns": 1795771835924508200
+    },
+    "results\\porto\\final_test\\with_ablations\\test_predictions.csv": {
+      "bytes": 43887918,
+      "mtime_ns": 1795771839251359600
+    },
+    "results\\porto\\final_test\\with_ablations\\test_summary.json": {
+      "bytes": 2419,
+      "mtime_ns": 1795771839422827600
+    },
+    "results\\porto\\final_test\\with_ablations\\validation_vs_test.csv": {
+      "bytes": 1626,
+      "mtime_ns": 1795771839421836600
+    }
+  },
+  "protected_hashes_before": {
+    "data\\porto\\processed\\test.csv": {
+      "bytes": 226357061,
+      "sha256": "84769784aeac9e89daf482e5957978667df0206320b6df22b4e87fc63ebfacc5"
+    },
+    "data\\porto\\processed\\lstm_cache\\test_metadata.json": {
+      "bytes": 491,
+      "sha256": "ebb354da4ed634fc1143abe79a95ced6a38000740a7dad5b49ccdfd60f512f5e"
+    },
+    "data\\porto\\processed\\lstm_cache\\test_offsets.npy": {
+      "bytes": 1838928,
+      "sha256": "29a626d49acd597b4e81e4c8cf89f2c559ac1a6347e4d94414bfe3198e6812c6"
+    },
+    "data\\porto\\processed\\lstm_cache\\test_sequence.bin": {
+      "bytes": 106667872,
+      "sha256": "9768f35eeb8aef25ac784084f8a2b73a3204a29b8050f0794c7a265d6ca2afe0"
+    },
+    "data\\porto\\processed\\lstm_cache\\test_features.bin": {
+      "bytes": 9193960,
+      "sha256": "15b727539ff41f2509b3cb091044ec6ec5edcb841b706ea2f6875c776dca46fa"
+    },
+    "data\\porto\\processed\\lstm_cache\\test_targets.bin": {
+      "bytes": 919396,
+      "sha256": "ac90a1de08a911fbbe50e08d1ee2158daec5a70c2f095a0902dac2cf2bbd047c"
+    },
+    "results\\porto\\final_test\\with_ablations\\final_test_report.md": {
+      "bytes": 2358,
+      "sha256": "ea482cd3a342f8a91a53b4455eb81a066dbe1c061ea5b69e26dfcd46a333b745"
+    },
+    "results\\porto\\final_test\\with_ablations\\test_comparison.csv": {
+      "bytes": 955,
+      "sha256": "debb76edfdd141b0884d7a8692f6809ccb80d124304a8ddd62c98f3ad3685e55"
+    },
+    "results\\porto\\final_test\\with_ablations\\test_predictions.csv": {
+      "bytes": 43887918,
+      "sha256": "90c71145327d586e6a02c761abf9cd9c9cfd7f12cc065a207559a1320a6b655e"
+    },
+    "results\\porto\\final_test\\with_ablations\\test_summary.json": {
+      "bytes": 2419,
+      "sha256": "fde568786a1f7cc76698a99218f5a0452a34a1197f5c89e3b570a32b2ffe3fe1"
+    },
+    "results\\porto\\final_test\\with_ablations\\validation_vs_test.csv": {
+      "bytes": 1626,
+      "sha256": "8d8765a1b95cc2ae55460efc2ab6f681ee4046d6ab45aeeffe687bb752fac308"
+    }
+  },
+  "sequence_csv_alignment": {
+    "status": "pass",
+    "rows": 229849,
+    "comparison": "exact_float32_shape_values_trip_id_and_order",
+    "transform": "frozen_src/porto/08_train_lstm.py:make_sequence",
+    "cache_rebuilt": false
+  },
+  "test_rows": 229849,
+  "sequence_length_counts": {
+    "3": 623,
+    "4": 914,
+    "5": 1658,
+    "6": 2686,
+    "7": 4120,
+    "8": 5213,
+    "9": 6605,
+    "10": 7361,
+    "11": 7835,
+    "12": 8293,
+    "13": 8892,
+    "14": 8683,
+    "15": 8110,
+    "16": 7914,
+    "17": 7566,
+    "18": 7050,
+    "19": 6854,
+    "20": 6945,
+    "21": 6741,
+    "22": 6198,
+    "23": 5778,
+    "24": 5545,
+    "25": 5357,
+    "26": 5113,
+    "27": 4539,
+    "28": 4263,
+    "29": 3792,
+    "30": 3609,
+    "31": 3232,
+    "32": 3059,
+    "33": 2908,
+    "34": 2810,
+    "35": 2506,
+    "36": 2350,
+    "37": 2393,
+    "38": 2166,
+    "39": 1940,
+    "40": 1909,
+    "41": 1859,
+    "42": 1637,
+    "43": 1528,
+    "44": 1614,
+    "45": 1431,
+    "46": 1421,
+    "47": 1321,
+    "48": 1315,
+    "49": 1231,
+    "50": 1160,
+    "51": 1106,
+    "52": 1072,
+    "53": 1073,
+    "54": 1023,
+    "55": 1109,
+    "56": 986,
+    "57": 1032,
+    "58": 937,
+    "59": 1037,
+    "60": 909,
+    "61": 718,
+    "62": 775,
+    "63": 751,
+    "64": 782,
+    "65": 799,
+    "66": 777,
+    "67": 641,
+    "68": 581,
+    "69": 574,
+    "70": 616,
+    "71": 565,
+    "72": 528,
+    "73": 448,
+    "74": 416,
+    "75": 405,
+    "76": 411,
+    "77": 356,
+    "78": 407,
+    "79": 349,
+    "80": 363,
+    "81": 335,
+    "82": 336,
+    "83": 339,
+    "84": 327,
+    "85": 323,
+    "86": 385,
+    "87": 360,
+    "88": 311,
+    "89": 389,
+    "90": 432,
+    "91": 371,
+    "92": 468,
+    "93": 574,
+    "94": 304,
+    "95": 246,
+    "96": 230,
+    "97": 259,
+    "98": 196,
+    "99": 161,
+    "100": 148,
+    "101": 153,
+    "102": 127,
+    "103": 117,
+    "104": 130,
+    "105": 177,
+    "106": 186,
+    "107": 135,
+    "108": 110,
+    "109": 78,
+    "110": 93,
+    "111": 78,
+    "112": 76,
+    "113": 89,
+    "114": 65,
+    "115": 66,
+    "116": 53,
+    "117": 46,
+    "118": 47,
+    "119": 43,
+    "120": 53,
+    "121": 40,
+    "122": 44,
+    "123": 65,
+    "124": 53,
+    "125": 52,
+    "126": 47,
+    "127": 28,
+    "128": 35,
+    "129": 41,
+    "130": 35,
+    "131": 37,
+    "132": 38,
+    "133": 33,
+    "134": 25,
+    "135": 42,
+    "136": 30,
+    "137": 38,
+    "138": 24,
+    "139": 33,
+    "140": 17,
+    "141": 23,
+    "142": 30,
+    "143": 18,
+    "144": 26,
+    "145": 23,
+    "146": 23,
+    "147": 22,
+    "148": 15,
+    "149": 20,
+    "150": 22,
+    "151": 17,
+    "152": 21,
+    "153": 16,
+    "154": 14,
+    "155": 20,
+    "156": 16,
+    "157": 21,
+    "158": 10,
+    "159": 12,
+    "160": 17,
+    "161": 16,
+    "162": 13,
+    "163": 16,
+    "164": 18,
+    "165": 20,
+    "166": 14,
+    "167": 9,
+    "168": 17,
+    "169": 14,
+    "170": 15,
+    "171": 13,
+    "172": 11,
+    "173": 10,
+    "174": 17,
+    "175": 13,
+    "176": 14,
+    "177": 11,
+    "178": 10,
+    "179": 15,
+    "180": 15,
+    "181": 15,
+    "182": 14,
+    "183": 10,
+    "184": 8,
+    "185": 10,
+    "186": 7,
+    "187": 10,
+    "188": 6,
+    "189": 6,
+    "190": 10,
+    "191": 10,
+    "192": 10,
+    "193": 10,
+    "194": 11,
+    "195": 8,
+    "196": 10,
+    "197": 5,
+    "198": 4,
+    "199": 9,
+    "200": 9,
+    "201": 11,
+    "202": 3,
+    "203": 5,
+    "204": 4,
+    "205": 5,
+    "206": 4,
+    "207": 4,
+    "208": 6,
+    "209": 7,
+    "210": 8,
+    "211": 11,
+    "212": 5,
+    "213": 6,
+    "214": 4,
+    "215": 2,
+    "216": 5,
+    "217": 4,
+    "218": 6,
+    "219": 6,
+    "220": 7,
+    "221": 4,
+    "222": 4,
+    "223": 4,
+    "224": 9,
+    "225": 2,
+    "226": 8,
+    "227": 4,
+    "228": 1,
+    "229": 3,
+    "230": 6,
+    "231": 1,
+    "232": 4,
+    "233": 4,
+    "234": 2,
+    "235": 5,
+    "236": 4,
+    "237": 5,
+    "239": 2,
+    "240": 4,
+    "241": 3,
+    "242": 3,
+    "243": 3,
+    "244": 2,
+    "245": 3,
+    "246": 2,
+    "247": 1,
+    "248": 1,
+    "249": 4,
+    "250": 5,
+    "251": 4,
+    "252": 3,
+    "253": 4,
+    "254": 2,
+    "255": 3,
+    "256": 2
+  },
+  "fingerprints_after": {
+    "models\\porto\\random_forest.joblib": {
+      "bytes": 49830625,
+      "sha256": "6255c285e917aab99575e04b15fcec2cdcbaa5e33d1760a8d46d9e4057d35a05"
+    },
+    "models\\porto\\ann_model.pth": {
+      "bytes": 41749,
+      "sha256": "24a09c44029c8dc858811541adc89dd4bb0883229e7b8cca9edf8fb21a9c0362"
+    },
+    "models\\porto\\ann_scaler.joblib": {
+      "bytes": 823,
+      "sha256": "cf2efe5cc4691c4049c95e633081f983c1c3ff492f51ecf181b20d88e3bb6c55"
+    },
+    "models\\porto\\ann_metadata.json": {
+      "bytes": 509,
+      "sha256": "894e355da5f8fc78821ca80485f2fc35be7e4d213280abfe46ed23ea942cb60e"
+    },
+    "models\\porto\\lstm\\full\\model.pth": {
+      "bytes": 101829,
+      "sha256": "328aded023ecb4664a472fe50a8b836a5e828a4625d56c215a870e3dabd5146e"
+    },
+    "models\\porto\\lstm\\full\\scaler.joblib": {
+      "bytes": 823,
+      "sha256": "22787c0d255826e5706b61117c375c3fe91bb1963e523d1931fe0ca3480dd501"
+    },
+    "models\\porto\\lstm\\full\\metadata.json": {
+      "bytes": 730,
+      "sha256": "b38c7c9dc2d274893ee02924f4e74dbe8f8293971074d0c442bee200f1e07f21"
+    },
+    "models\\porto\\geoconv_lstm\\full\\model.pth": {
+      "bytes": 190969,
+      "sha256": "4e2da75da5b362a795757be346f7765d044e80b5d51d2ce986dc0c2f4910abaf"
+    },
+    "models\\porto\\geoconv_lstm\\full\\scaler.joblib": {
+      "bytes": 823,
+      "sha256": "22787c0d255826e5706b61117c375c3fe91bb1963e523d1931fe0ca3480dd501"
+    },
+    "models\\porto\\geoconv_lstm\\full\\metadata.json": {
+      "bytes": 792,
+      "sha256": "5c9acbdf7e7b90a5591f57883b3ba3d0efaf0806801657e95898769570e123b7"
+    },
+    "models\\porto\\deeptte\\full\\model.pth": {
+      "bytes": 252507,
+      "sha256": "8d1d7ed944f17787aa9298538722caf31963080a933d92bb7836773d07edd02d"
+    },
+    "models\\porto\\deeptte\\full\\scaler.joblib": {
+      "bytes": 823,
+      "sha256": "22787c0d255826e5706b61117c375c3fe91bb1963e523d1931fe0ca3480dd501"
+    },
+    "models\\porto\\deeptte\\full\\metadata.json": {
+      "bytes": 713,
+      "sha256": "216583294163d5710c018afb78f2acb7a843e8949c186777d854a9ad9d24b1ca"
+    },
+    "models\\porto\\ablations\\full\\base\\model.pth": {
+      "bytes": 252507,
+      "sha256": "b8ed300350f78baa8c3aac800563bdd7792445fda9a07a7aa11346e774edd10c"
+    },
+    "models\\porto\\ablations\\full\\base\\scaler.joblib": {
+      "bytes": 823,
+      "sha256": "22787c0d255826e5706b61117c375c3fe91bb1963e523d1931fe0ca3480dd501"
+    },
+    "models\\porto\\ablations\\full\\base\\metadata.json": {
+      "bytes": 655,
+      "sha256": "99fb2889260a1b0fe68018fcdf8683bf693aae598ffc125c4b8ddf501fd961b8"
+    },
+    "models\\porto\\ablations\\full\\attention_only\\model.pth": {
+      "bytes": 252507,
+      "sha256": "3938a51cd28e13eeeabaa2c79500664fa756ab89c0f498229cae006f3b8d79a7"
+    },
+    "models\\porto\\ablations\\full\\attention_only\\scaler.joblib": {
+      "bytes": 823,
+      "sha256": "22787c0d255826e5706b61117c375c3fe91bb1963e523d1931fe0ca3480dd501"
+    },
+    "models\\porto\\ablations\\full\\attention_only\\metadata.json": {
+      "bytes": 664,
+      "sha256": "88a327a9f964fe8e273553dae3d36fe20ffc7ee721e63c2e1bd6671e5aa9f079"
+    },
+    "models\\porto\\ablations\\full\\local_only\\model.pth": {
+      "bytes": 252507,
+      "sha256": "53086e0fbbc5bf0ad1941bc6234b3d0c597c7d3822ff5f482791f86a5ee88246"
+    },
+    "models\\porto\\ablations\\full\\local_only\\scaler.joblib": {
+      "bytes": 823,
+      "sha256": "2b8503023f7baa79189ef8773bb10522e3fd0c2cde03107d3805a3bcb1b9041c"
+    },
+    "models\\porto\\ablations\\full\\local_only\\metadata.json": {
+      "bytes": 660,
+      "sha256": "2539a19d51e6aff69f5c4be55505848d1de4fd6208f7f290b5418176376c3569"
+    },
+    "models\\porto\\ablations\\full\\full\\model.pth": {
+      "bytes": 252507,
+      "sha256": "8d1d7ed944f17787aa9298538722caf31963080a933d92bb7836773d07edd02d"
+    },
+    "models\\porto\\ablations\\full\\full\\scaler.joblib": {
+      "bytes": 823,
+      "sha256": "2b8503023f7baa79189ef8773bb10522e3fd0c2cde03107d3805a3bcb1b9041c"
+    },
+    "models\\porto\\ablations\\full\\full\\metadata.json": {
+      "bytes": 653,
+      "sha256": "7b29d7917f298cc8a142259384def9fc514d0e61ba9b8efc076023102eafae38"
+    },
+    "src\\porto\\07_train_baselines.py": {
+      "bytes": 11840,
+      "sha256": "487024a86f32874f5c490d437580c4e2e7a19f50c42dc9697f20d205455e929a"
+    },
+    "src\\porto\\08_train_lstm.py": {
+      "bytes": 19763,
+      "sha256": "8c09dee5555cf9b1f172ff2ddaba8e7d4be0c3b845b5c4539de9e198248814d3"
+    },
+    "src\\porto\\09_train_geoconv.py": {
+      "bytes": 12158,
+      "sha256": "16f9b686a846f0fed170dc18240250d1cf88f0f0340ba1c8f1e06349de6645b9"
+    },
+    "src\\porto\\10_train_deeptte.py": {
+      "bytes": 25807,
+      "sha256": "fddd7a29572a9f34e7221f3bee399a2ecd0e4cf8a5442e09d7b0e1255c32eba6"
+    },
+    "src\\porto\\11_ablation.py": {
+      "bytes": 16650,
+      "sha256": "f0bf01489baf2389d4f3d398048e1baa7e1266e8155c1470c5e058439dc30029"
+    },
+    "src\\porto\\12_evaluate_test.py": {
+      "bytes": 20648,
+      "sha256": "b6b459efa0959eed52369ed5d5eb530dca0a18d6f62606d0dbb37ec1216b1bc6"
+    },
+    "src\\porto\\inference.py": {
+      "bytes": 5453,
+      "sha256": "8a5ab16b9a54ce76a574d0884ebb4f7fb02fd152b6e19dbc4550e55cc4d79862"
+    },
+    "scripts\\evaluate_final_test.py": {
+      "bytes": 34914,
+      "sha256": "a945487eae1a9bab7865844f2f402b345c6b0815ce9a61ff87b2071eb9576a1a"
+    },
+    "src\\demo\\app.py": {
+      "bytes": 21653,
+      "sha256": "5a682c29453d549a4615d19058576488148108ef73dcd85162e9d01bb60c153f"
+    },
+    "results\\porto\\baselines\\run_config.json": {
+      "bytes": 675,
+      "sha256": "beada0a378568c771a9994f756ab829286a0d2b6d5e2fc365f8f69873e3af90e"
+    },
+    "results\\porto\\demo\\inference_policy_freeze.json": {
+      "bytes": 2693,
+      "sha256": "391a9b9f0c435f7eaa02edc97b02c3908310408af3dd285758885acc70bd91cf"
+    },
+    "results\\porto\\demo\\validation_inference_audit.json": {
+      "bytes": 141948,
+      "sha256": "99360934d0484e429ee93f9b359bad55c0a788eddd306fcb7a3c79b3a6d181cf"
+    },
+    "src\\porto\\02_preprocess.py": {
+      "bytes": 10902,
+      "sha256": "b021b19bbbe5d9a0dbd47d7babf20d951c36cbd312f5484ff2485f80fd313620"
+    },
+    "src\\api\\main.py": {
+      "bytes": 25452,
+      "sha256": "5e66925d9cbf13cac7c1ebccc035be34bbf53963f40f957dc028218031ea449d"
+    },
+    "scripts\\audit_inference.py": {
+      "bytes": 25517,
+      "sha256": "10f007af61b5ce55039a57e8828648aacb94fe6fe96e3d01eda971fcf16878ca"
+    }
+  },
+  "protected_files_after": {
+    "data\\porto\\processed\\test.csv": {
+      "bytes": 226357061,
+      "mtime_ns": 1795276413670146200
+    },
+    "data\\porto\\processed\\lstm_cache\\test_metadata.json": {
+      "bytes": 491,
+      "mtime_ns": 1795771398951999800
+    },
+    "data\\porto\\processed\\lstm_cache\\test_offsets.npy": {
+      "bytes": 1838928,
+      "mtime_ns": 1795771398949995500
+    },
+    "data\\porto\\processed\\lstm_cache\\test_sequence.bin": {
+      "bytes": 106667872,
+      "mtime_ns": 1795771398917500600
+    },
+    "data\\porto\\processed\\lstm_cache\\test_features.bin": {
+      "bytes": 9193960,
+      "mtime_ns": 1795771398918969800
+    },
+    "data\\porto\\processed\\lstm_cache\\test_targets.bin": {
+      "bytes": 919396,
+      "mtime_ns": 1795771398918969800
+    },
+    "results\\porto\\final_test\\with_ablations\\final_test_report.md": {
+      "bytes": 2358,
+      "mtime_ns": 1795771839425897700
+    },
+    "results\\porto\\final_test\\with_ablations\\test_comparison.csv": {
+      "bytes": 955,
+      "mtime_ns": 1795771835924508200
+    },
+    "results\\porto\\final_test\\with_ablations\\test_predictions.csv": {
+      "bytes": 43887918,
+      "mtime_ns": 1795771839251359600
+    },
+    "results\\porto\\final_test\\with_ablations\\test_summary.json": {
+      "bytes": 2419,
+      "mtime_ns": 1795771839422827600
+    },
+    "results\\porto\\final_test\\with_ablations\\validation_vs_test.csv": {
+      "bytes": 1626,
+      "mtime_ns": 1795771839421836600
+    }
+  },
+  "protected_hashes_after": {
+    "data\\porto\\processed\\test.csv": {
+      "bytes": 226357061,
+      "sha256": "84769784aeac9e89daf482e5957978667df0206320b6df22b4e87fc63ebfacc5"
+    },
+    "data\\porto\\processed\\lstm_cache\\test_metadata.json": {
+      "bytes": 491,
+      "sha256": "ebb354da4ed634fc1143abe79a95ced6a38000740a7dad5b49ccdfd60f512f5e"
+    },
+    "data\\porto\\processed\\lstm_cache\\test_offsets.npy": {
+      "bytes": 1838928,
+      "sha256": "29a626d49acd597b4e81e4c8cf89f2c559ac1a6347e4d94414bfe3198e6812c6"
+    },
+    "data\\porto\\processed\\lstm_cache\\test_sequence.bin": {
+      "bytes": 106667872,
+      "sha256": "9768f35eeb8aef25ac784084f8a2b73a3204a29b8050f0794c7a265d6ca2afe0"
+    },
+    "data\\porto\\processed\\lstm_cache\\test_features.bin": {
+      "bytes": 9193960,
+      "sha256": "15b727539ff41f2509b3cb091044ec6ec5edcb841b706ea2f6875c776dca46fa"
+    },
+    "data\\porto\\processed\\lstm_cache\\test_targets.bin": {
+      "bytes": 919396,
+      "sha256": "ac90a1de08a911fbbe50e08d1ee2158daec5a70c2f095a0902dac2cf2bbd047c"
+    },
+    "results\\porto\\final_test\\with_ablations\\final_test_report.md": {
+      "bytes": 2358,
+      "sha256": "ea482cd3a342f8a91a53b4455eb81a066dbe1c061ea5b69e26dfcd46a333b745"
+    },
+    "results\\porto\\final_test\\with_ablations\\test_comparison.csv": {
+      "bytes": 955,
+      "sha256": "debb76edfdd141b0884d7a8692f6809ccb80d124304a8ddd62c98f3ad3685e55"
+    },
+    "results\\porto\\final_test\\with_ablations\\test_predictions.csv": {
+      "bytes": 43887918,
+      "sha256": "90c71145327d586e6a02c761abf9cd9c9cfd7f12cc065a207559a1320a6b655e"
+    },
+    "results\\porto\\final_test\\with_ablations\\test_summary.json": {
+      "bytes": 2419,
+      "sha256": "fde568786a1f7cc76698a99218f5a0452a34a1197f5c89e3b570a32b2ffe3fe1"
+    },
+    "results\\porto\\final_test\\with_ablations\\validation_vs_test.csv": {
+      "bytes": 1626,
+      "sha256": "8d8765a1b95cc2ae55460efc2ab6f681ee4046d6ab45aeeffe687bb752fac308"
+    }
+  },
+  "inputs_unchanged": true,
+  "archived_dynamic_comparison": {
+    "scope": "descriptive_only_no_model_or_policy_selection",
+    "source": "results\\porto\\final_test\\with_ablations\\test_comparison.csv",
+    "deltas": [
+      {
+        "Model": "Random Forest",
+        "new_minus_archived_MAE_seconds": 0.0,
+        "new_minus_archived_RMSE_seconds": 0.0,
+        "new_minus_archived_MAPE_percent": 0.0,
+        "new_minus_archived_RMSLE": 0.0
+      },
+      {
+        "Model": "ANN",
+        "new_minus_archived_MAE_seconds": 1.1713296999005252e-08,
+        "new_minus_archived_RMSE_seconds": 1.2298198726057308e-07,
+        "new_minus_archived_MAPE_percent": -2.2056774184875394e-09,
+        "new_minus_archived_RMSLE": 8.828493491819245e-12
+      },
+      {
+        "Model": "LSTM",
+        "new_minus_archived_MAE_seconds": 3.876445873629564e-06,
+        "new_minus_archived_RMSE_seconds": 2.584413095974014e-06,
+        "new_minus_archived_MAPE_percent": 2.0317967752703225e-07,
+        "new_minus_archived_RMSLE": 6.467994584369308e-09
+      },
+      {
+        "Model": "Geo-Conv + LSTM",
+        "new_minus_archived_MAE_seconds": 3.728034992048606,
+        "new_minus_archived_RMSE_seconds": 5.005137478605889,
+        "new_minus_archived_MAPE_percent": 0.2029574858128349,
+        "new_minus_archived_RMSLE": 0.005709619453610232
+      },
+      {
+        "Model": "DeepTTE-inspired",
+        "new_minus_archived_MAE_seconds": 0.04147834298720454,
+        "new_minus_archived_RMSE_seconds": -0.07815228436484745,
+        "new_minus_archived_MAPE_percent": 0.022456236777486538,
+        "new_minus_archived_RMSLE": -0.00013681376448185234
+      },
+      {
+        "Model": "Ablation base",
+        "new_minus_archived_MAE_seconds": 5.758567624979321,
+        "new_minus_archived_RMSE_seconds": 8.751617206257777,
+        "new_minus_archived_MAPE_percent": 0.2639965294589963,
+        "new_minus_archived_RMSLE": 0.010348162917331483
+      },
+      {
+        "Model": "Ablation attention_only",
+        "new_minus_archived_MAE_seconds": 0.06921096734478738,
+        "new_minus_archived_RMSE_seconds": 0.1758537821457935,
+        "new_minus_archived_MAPE_percent": -0.042105412679593,
+        "new_minus_archived_RMSLE": 0.0002598146574859239
+      },
+      {
+        "Model": "Ablation local_only",
+        "new_minus_archived_MAE_seconds": 4.171803410495926,
+        "new_minus_archived_RMSE_seconds": 8.948905436961297,
+        "new_minus_archived_MAPE_percent": -0.07552881127286781,
+        "new_minus_archived_RMSLE": 0.008279503482556516
+      },
+      {
+        "Model": "Ablation full",
+        "new_minus_archived_MAE_seconds": 0.04147834298720454,
+        "new_minus_archived_RMSE_seconds": -0.07815228436484745,
+        "new_minus_archived_MAPE_percent": 0.022456236777486538,
+        "new_minus_archived_RMSLE": -0.00013681376448185234
+      }
+    ]
+  },
+  "completed_at_utc": "2026-12-04T16:22:13.348696+00:00",
+  "elapsed_seconds": 169.07973029999994
+}

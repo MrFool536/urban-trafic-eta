@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "renamed_files": 28,
+  "presentation_sources_verified": 35,
+  "decorative_prints_remaining": 0,
+  "old_numbered_source_filenames_remaining": 0,
+  "unit_tests": 135,
+  "acceptance_groups": 9,
+  "training_or_full_test_run": false,
+  "acceptance_report": "results/porto/demo/acceptance_20261205_renamed_verified.json"
+}

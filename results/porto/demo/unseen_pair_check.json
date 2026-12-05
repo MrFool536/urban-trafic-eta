@@ -1,0 +1,233 @@
+{
+  "generated_at_utc": "2026-12-04T17:04:10.991839+00:00",
+  "queries": [
+    {
+      "query": "Rua do Campo Alegre 1191, Porto, Portugal",
+      "status": 200,
+      "result": {
+        "latitude": 41.1528901,
+        "longitude": -8.6428421,
+        "label": "Jardim Botânico do Porto, Rua do Campo Alegre, Porto, Portugal"
+      }
+    },
+    {
+      "query": "Alameda Basílio Teles 51, Porto, Portugal",
+      "status": 200,
+      "result": {
+        "latitude": 41.1479791,
+        "longitude": -8.6326383,
+        "label": "Museu do Carro Eléctrico, Alameda Basílio Teles, Porto, Portugal"
+      }
+    }
+  ],
+  "variants": {
+    "geocoded_addresses": [
+      [
+        -8.6428421,
+        41.1528901
+      ],
+      [
+        -8.6326383,
+        41.1479791
+      ]
+    ],
+    "osrm_route_endpoints": [
+      [
+        -8.643496,
+        41.152423
+      ],
+      [
+        -8.633001,
+        41.14815
+      ]
+    ]
+  },
+  "definition": "Directed origin/destination pair: both endpoints must lie within the stated radius of the same dataset trip; no claim that either individual address or intervening road was unseen.",
+  "thresholds_meters": [
+    25,
+    50,
+    100,
+    250,
+    500
+  ],
+  "files": {
+    "data/porto/processed/train.csv": {
+      "rows_scanned": 1079454,
+      "valid_endpoint_rows": 1079454,
+      "source": {
+        "bytes": 1032550412,
+        "mtime_ns": 1795276413387440500
+      },
+      "unchanged": true,
+      "comparisons": {
+        "geocoded_addresses": {
+          "exact_coordinate_matches": 0,
+          "within_radius": {
+            "25": 0,
+            "50": 0,
+            "100": 0,
+            "250": 2,
+            "500": 109
+          },
+          "reverse_within_100m": 0,
+          "closest_joint_radius_meters": 167.8378549829815,
+          "closest_trip_id": "1388159980620000307",
+          "closest_pickup_distance_meters": 167.8378549829815,
+          "closest_dropoff_distance_meters": 77.73978635436619
+        },
+        "osrm_route_endpoints": {
+          "exact_coordinate_matches": 0,
+          "within_radius": {
+            "25": 0,
+            "50": 0,
+            "100": 0,
+            "250": 2,
+            "500": 126
+          },
+          "reverse_within_100m": 0,
+          "closest_joint_radius_meters": 148.68588113544388,
+          "closest_trip_id": "1388159980620000307",
+          "closest_pickup_distance_meters": 148.68588113544388,
+          "closest_dropoff_distance_meters": 101.17872305218036
+        }
+      }
+    },
+    "data/porto/processed/val.csv": {
+      "rows_scanned": 229784,
+      "valid_endpoint_rows": 229784,
+      "source": {
+        "bytes": 224717486,
+        "mtime_ns": 1795276413388594700
+      },
+      "unchanged": true,
+      "comparisons": {
+        "geocoded_addresses": {
+          "exact_coordinate_matches": 0,
+          "within_radius": {
+            "25": 0,
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "500": 17
+          },
+          "reverse_within_100m": 0,
+          "closest_joint_radius_meters": 301.0094480410858,
+          "closest_trip_id": "1395575394620000597",
+          "closest_pickup_distance_meters": 205.1846455918164,
+          "closest_dropoff_distance_meters": 301.0094480410858
+        },
+        "osrm_route_endpoints": {
+          "exact_coordinate_matches": 0,
+          "within_radius": {
+            "25": 0,
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "500": 17
+          },
+          "reverse_within_100m": 0,
+          "closest_joint_radius_meters": 324.00540022924,
+          "closest_trip_id": "1396527938620000207",
+          "closest_pickup_distance_meters": 324.00540022924,
+          "closest_dropoff_distance_meters": 272.73973941156
+        }
+      }
+    },
+    "data/porto/processed/test.csv": {
+      "rows_scanned": 229849,
+      "valid_endpoint_rows": 229849,
+      "source": {
+        "bytes": 226357061,
+        "mtime_ns": 1795276413670146200
+      },
+      "unchanged": true,
+      "comparisons": {
+        "geocoded_addresses": {
+          "exact_coordinate_matches": 0,
+          "within_radius": {
+            "25": 0,
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "500": 14
+          },
+          "reverse_within_100m": 0,
+          "closest_joint_radius_meters": 403.67017760127885,
+          "closest_trip_id": "1400596741620000424",
+          "closest_pickup_distance_meters": 403.67017760127885,
+          "closest_dropoff_distance_meters": 151.1796578764007
+        },
+        "osrm_route_endpoints": {
+          "exact_coordinate_matches": 0,
+          "within_radius": {
+            "25": 0,
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "500": 18
+          },
+          "reverse_within_100m": 0,
+          "closest_joint_radius_meters": 335.4160672515502,
+          "closest_trip_id": "1399778845620000101",
+          "closest_pickup_distance_meters": 335.4160672515502,
+          "closest_dropoff_distance_meters": 295.5264112926864
+        }
+      }
+    },
+    "data/porto/raw/train.csv": {
+      "rows_scanned": 1710670,
+      "valid_endpoint_rows": 1704769,
+      "source": {
+        "bytes": 1942848724,
+        "mtime_ns": 1795248064515622800
+      },
+      "unchanged": true,
+      "comparisons": {
+        "geocoded_addresses": {
+          "exact_coordinate_matches": 0,
+          "within_radius": {
+            "25": 0,
+            "50": 0,
+            "100": 0,
+            "250": 2,
+            "500": 142
+          },
+          "reverse_within_100m": 0,
+          "closest_joint_radius_meters": 167.8378549829815,
+          "closest_trip_id": "1388159980620000307",
+          "closest_pickup_distance_meters": 167.8378549829815,
+          "closest_dropoff_distance_meters": 77.73978635436619
+        },
+        "osrm_route_endpoints": {
+          "exact_coordinate_matches": 0,
+          "within_radius": {
+            "25": 0,
+            "50": 0,
+            "100": 0,
+            "250": 2,
+            "500": 162
+          },
+          "reverse_within_100m": 0,
+          "closest_joint_radius_meters": 148.68588113544388,
+          "closest_trip_id": "1388159980620000307",
+          "closest_pickup_distance_meters": 148.68588113544388,
+          "closest_dropoff_distance_meters": 101.17872305218036
+        }
+      }
+    }
+  },
+  "prediction_status": 200,
+  "elapsed_seconds": 38.78655169999911,
+  "all_sources_unchanged": true,
+  "no_exact_pair_any_file": true,
+  "no_pair_within_100m_any_file": true,
+  "raw_endpoint_parser_check": {
+    "rows_checked": 2000,
+    "nonempty_trajectories_checked": 1994,
+    "matches_json_loads_exactly": true
+  },
+  "address_sources": [
+    "https://mhnc.up.pt/pt/jardim-botanico-da-universidade-do-porto/",
+    "https://www.museudocarroelectrico.pt/visitar/"
+  ]
+}

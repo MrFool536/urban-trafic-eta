@@ -1,0 +1,17 @@
+Metric,Effect,Improvement
+MAE_seconds,Attention without local,1.4545655973929428
+MAE_seconds,Attention with local,0.26033817932261627
+MAE_seconds,Local without attention,3.687836302093558
+MAE_seconds,Local with attention,2.4936088840232316
+RMSE_seconds,Attention without local,0.9961681022219011
+RMSE_seconds,Attention with local,-0.1141017114153442
+RMSE_seconds,Local without attention,12.281460006269128
+RMSE_seconds,Local with attention,11.171190192631883
+MAPE_percent,Attention without local,0.2736893992595135
+MAPE_percent,Attention with local,0.060758950865718475
+MAPE_percent,Local without attention,0.17046974430467188
+MAPE_percent,Local with attention,-0.04246070408912317
+RMSLE,Attention without local,0.002825019082020902
+RMSLE,Attention with local,0.00010646337243838677
+RMSLE,Local without attention,0.005703678935295081
+RMSLE,Local with attention,0.002985123225712566

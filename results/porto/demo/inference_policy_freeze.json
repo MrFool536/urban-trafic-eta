@@ -1,0 +1,67 @@
+{
+  "selected_at_utc": "2026-12-04T13:55:27.699711+00:00",
+  "policy": "length_grouped_unpadded_v1",
+  "decision": "selected_from_structural_cause_and_consistency_before_full_validation_metrics",
+  "status": "frozen",
+  "checkpoint_sha256": "8d1d7ed944f17787aa9298538722caf31963080a933d92bb7836773d07edd02d",
+  "scaler_sha256": "22787c0d255826e5706b61117c375c3fe91bb1963e523d1931fe0ca3480dd501",
+  "inference_source_sha256": "8a5ab16b9a54ce76a574d0884ebb4f7fb02fd152b6e19dbc4550e55cc4d79862",
+  "selection_uses_targets": false,
+  "selection_uses_test": false,
+  "sample_evidence": "results\\porto\\demo\\validation_inference_sample8192.json",
+  "sample_evidence_sha256": "5610c99eafb5908b5831a6cffa737b014f7beb0896821fa8d9cac3152486d96d",
+  "sample_rows": 8192,
+  "lengths_covered": 252,
+  "tolerance": {
+    "absolute_seconds": 0.01,
+    "relative": 1e-06,
+    "formula": "abs(batch-single) <= 0.01 + 1e-6*abs(single)"
+  },
+  "sample_max_abs_difference_seconds": 0.011333986208228453,
+  "legacy_reports_replaced": false,
+  "test_reevaluated": false,
+  "frozen_at_utc": "2026-12-04T14:01:07.615819+00:00",
+  "validation_audit": "results\\porto\\demo\\validation_inference_audit.json",
+  "validation_audit_sha256": "99360934d0484e429ee93f9b359bad55c0a788eddd306fcb7a3c79b3a6d181cf",
+  "full_validation": {
+    "status": "pass",
+    "scope": "full_validation",
+    "requested": true,
+    "rows": 229784,
+    "batch_size": 128,
+    "policy": "length_grouped_unpadded_v1",
+    "accuracy": {
+      "rows": 229784,
+      "scope": "full_validation",
+      "MAE_seconds": 123.12242889200884,
+      "RMSE_seconds": 243.0168648546963,
+      "MAPE_percent": 17.24456447799922,
+      "RMSLE": 0.23301170874000854
+    },
+    "predictions_csv": "results\\porto\\demo\\canonical_validation_predictions.csv",
+    "elapsed_seconds": 20.926669500000116
+  },
+  "unit_tests": {
+    "generated_at_utc": "2026-12-04T13:56:48.162939+00:00",
+    "task": "validation_inference_consistency",
+    "status": "pass",
+    "tests_run": 119,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "protected_files_unchanged": true,
+  "protected_files_checked": 15,
+  "api_smoke": {
+    "status": "pass",
+    "health_policy": "length_grouped_unpadded_v1",
+    "prediction_policy": "length_grouped_unpadded_v1",
+    "route_sequence_points": 19,
+    "eta_seconds": 882.967,
+    "independent_single_eta_seconds": 882.966827596811,
+    "absolute_difference_seconds": 0.00017240318902622676,
+    "test_data_accessed": false
+  },
+  "legacy_test_metrics_status": "archived_original_dynamic_padding_not_reevaluated",
+  "pre_departure_accuracy_verified": false
+}

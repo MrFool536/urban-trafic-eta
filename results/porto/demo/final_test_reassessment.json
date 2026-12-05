@@ -1,0 +1,88 @@
+{
+  "generated_at_utc": "2026-12-04T16:24:09.894391+00:00",
+  "status": "pass",
+  "policy": "length_grouped_unpadded_v1",
+  "test_rows": 229849,
+  "models_completed": 9,
+  "run_summary": {
+    "path": "results\\porto\\final_test\\length_grouped_unpadded_v1\\test_summary.json",
+    "sha256": "8ac4c8b49477ff5c84a692ab89abb03a42c5fee5d9f089bbf869a48697c80586"
+  },
+  "frozen_policy_manifest_unchanged": true,
+  "weights_retrained": false,
+  "pre_departure_accuracy_verified": false,
+  "hashed_inputs_rechecked": 51,
+  "original_freeze_baseline_files_unchanged": 15,
+  "frozen_validation_source_hashes_verified": 9,
+  "all_sequences_exactly_aligned_with_csv": {
+    "status": "pass",
+    "rows": 229849,
+    "comparison": "exact_float32_shape_values_trip_id_and_order",
+    "transform": "frozen_src/porto/08_train_lstm.py:make_sequence",
+    "cache_rebuilt": false
+  },
+  "independent_prediction_csv_verification": {
+    "status": "pass",
+    "rows": 229849,
+    "metrics_per_model": 4,
+    "maximum_metric_difference": 0.0
+  },
+  "initial_and_confirmed_sequence_predictions_exactly_equal": true,
+  "initial_vs_confirmed_max_abs_difference_by_model_seconds": {
+    "Random Forest": 1.8189894035458565e-12,
+    "ANN": 0.0,
+    "LSTM": 0.0,
+    "Geo-Conv + LSTM": 0.0,
+    "DeepTTE-inspired": 0.0,
+    "Ablation base": 0.0,
+    "Ablation attention_only": 0.0,
+    "Ablation local_only": 0.0,
+    "Ablation full": 0.0
+  },
+  "random_forest_repeat_note": "Unchanged parallel forest prediction can differ in floating-point summation; observed maximum 1.82e-12 seconds, all four aggregate metrics unchanged.",
+  "unit_tests": {
+    "command": ".venv/Scripts/python.exe -X utf8 -m unittest discover -s tests -v",
+    "tests_run": 133,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "status": "pass"
+  },
+  "map_markers": {
+    "source": "src/demo/app_api.py",
+    "source_sha256": "2fd6b0a5815eaa0c66a44936adf3b0f7b19b5a91de54b3266a4fd620bf1421b7",
+    "radius_units": "pixels",
+    "radius": 5,
+    "minimum_radius": 4,
+    "maximum_radius": 7,
+    "white_outline_width_pixels": 1,
+    "shared_modes": [
+      "Offline - Historical Route",
+      "Pre-departure - Planned Route"
+    ],
+    "browser_visual_check": "pass at route overview and zoomed view (Pre-departure)"
+  },
+  "verification_sources": {
+    "tests\\test_final_test.py": "acb66a7cbd28d947b3701751001bba037b924c0aa852950737e160071832769f",
+    "tests\\test_app_api.py": "3b54431a60554d292f56a0e732f7ab89764251334d4cac630d0aa13163cecc28",
+    "scripts\\evaluate_final_test.py": "a945487eae1a9bab7865844f2f402b345c6b0815ce9a61ff87b2071eb9576a1a"
+  },
+  "outputs": {
+    "final_test_report.md": {
+      "bytes": 2534,
+      "sha256": "fa64a1e26e058d25666cc2a8d10301c5196724dcd13f5ea0b413d6bde1aa8628"
+    },
+    "test_comparison.csv": {
+      "bytes": 1406,
+      "sha256": "a65433e47c0b113e447c4fea24fbb5a21593d6bc551b9c178e1a9e8408954b26"
+    },
+    "test_predictions.csv": {
+      "bytes": 43882808,
+      "sha256": "7190ec1a33ffe9e1adfba57f5458fa0b22f1bc1c5ce5f374f33cd29ffa8fd857"
+    },
+    "test_summary.json": {
+      "bytes": 38992,
+      "sha256": "8ac4c8b49477ff5c84a692ab89abb03a42c5fee5d9f089bbf869a48697c80586"
+    }
+  }
+}
